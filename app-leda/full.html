@@ -723,9 +723,8 @@ function recadoEscola(){
 }
 function montarReceitas(){
   const sec = document.getElementById('receitas'); if(!sec || sec.dataset.ok) return; sec.dataset.ok = '1';
-  const frase = recadoEscola();
-  sec.innerHTML = '<div class="rcTopo"><div class="rcK"><i></i>receitas · boas práticas do lar</div><h2>Da cozinha da Leda</h2><p class="rcFrase">Me dá um ovo e uma colher de açúcar que eu te ensino um bolo. Toque em "Ensina, Leda" e eu explico em voz alta.</p></div>'
-    + '<div class="rcForca"><b>Recado da Leda:</b> ' + frase + '</div>'
+  sec.innerHTML = '<div class="rcTopo"><div class="rcK"><i></i>receitas · boas práticas do lar</div><h2>Da cozinha da Leda</h2><p class="rcFrase">Escolha uma receita e toque em "Ensina, Leda": eu explico o passo a passo em voz alta.</p></div>'
+    // 10/12/2026 (auditoria): sem "Recado da Leda" com provérbio; tom moderno e cordial.
     + '<div class="rcFiltro" data-noswipe>' + TIPOS_RECEITA.map(([k,n],i)=> '<button type="button" data-k="' + k + '" aria-pressed="' + (i===0) + '">' + n + '</button>').join('') + '</div>'
     + '<div class="rcLista"></div>';
   const lista = sec.querySelector('.rcLista');
@@ -3068,5 +3067,10 @@ function depois(){clearTimeout(t);t=setTimeout(aj,50);setTimeout(aj,300);setTime
 vv.addEventListener('resize',depois);vv.addEventListener('scroll',depois);addEventListener('orientationchange',depois);document.addEventListener('focusin',depois);document.addEventListener('focusout',depois);})();
 </script>
 <script src="sair-conta.js?v=20261210c" defer></script>
+<style id="noticia-card-2027">/* 10/12/2026 (auditoria): a foto da notícia fica presa ao card, proporção fixa, sem estourar a tela. */
+html body #hud#hud#hud#hud#hud#hud#hud .news .slides{flex:none!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:16/10!important;max-height:340px!important;position:relative!important;overflow:hidden!important;border-radius:12px}
+html body #hud#hud#hud#hud#hud#hud#hud .news{height:auto!important;min-height:0!important;max-height:none!important;align-self:start!important;flex:none!important}
+html body #hud#hud#hud#hud#hud#hud#hud .news .slide img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important}
+</style>
 </body>
 </html>
