@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR" data-noite="0">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Casa 4D · Leda</title>
+  <link rel="stylesheet" href="cenas.css">
+  <style>
+    :root{color-scheme:dark}
+    body,#app{background:#291b16;color:#f3e8dc}
+    #palco{display:grid;place-items:center;overflow:hidden;min-height:0;flex:1;touch-action:none}
+    #planta{width:100%;height:100%;object-fit:contain;max-height:80dvh;user-select:none;transition:transform 120ms ease-out}
+    #diaNoite,#tela{color:#f3e8dc;font:inherit;width:auto;padding-inline:12px}
+    html[data-noite="1"] #planta{filter:brightness(.55)}
+  </style>
+</head>
+<body>
+  <main id="app">
+    <header class="topo">
+      <a id="voltar" href="../full.html" aria-label="Voltar">‹</a>
+      <div class="tt"><span id="marca">LEDA</span><h1>Casa 4D</h1><p>Planta ilustrativa</p></div>
+      <button id="diaNoite" type="button" aria-pressed="false">Noite</button>
+      <button id="tela" type="button">Tela cheia</button>
+    </header>
+    <section id="palco" aria-label="Planta ilustrativa da casa">
+      <img id="planta" src="casa-foto.jpg" alt="Planta isométrica ilustrativa" draggable="false">
+    </section>
+  </main>
+  <script>
+    const palco = document.getElementById('palco');
+    const planta = document.getElementById('planta');
+    const diaNoite = document.getElementById('diaNoite');
+    let inicio;
+    palco.addEventListener('pointerdown', (event) => {
+      inicio = event.clientX;
+      palco.setPointerCapture(event.pointerId);
+    });
+    palco.addEventListener('pointermove', (event) => {
+      if (inicio === undefined) return;
+      const angulo = Math.max(-25, Math.min(25, (event.clientX - inicio) / 4));
+      planta.style.transform = 'perspective(900px) rotateY(' + angulo + 'deg)';
+    });
+    palco.addEventListener('lostpointercapture', () => { inicio = undefined; });
+    diaNoite.addEventListener('click', () => {
+      const noite = document.documentElement.dataset.noite !== '1';
+      document.documentElement.dataset.noite = noite ? '1' : '0';
+      diaNoite.setAttribute('aria-pressed', String(noite));
+      diaNoite.textContent = noite ? 'Dia' : 'Noite';
+    });
+    const tela = document.getElementById('tela');
+    tela.hidden = !document.fullscreenEnabled;
+    tela.addEventListener('click', () => {
+      const alternar = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+      alternar.catch(() => {});
+    });
+    document.addEventListener('fullscreenchange', () => {
+      tela.textContent = document.fullscreenElement ? 'Sair da tela cheia' : 'Tela cheia';
+    });
+  </script>
+</body>
+</html>
