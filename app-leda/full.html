@@ -690,7 +690,7 @@ const RECEITAS_PADRAO = [
   { tipo:'lar', nome:'Casa em ordem em 15 minutos', resumo:'Um cômodo por vez, do alto para baixo, e uma música animada.', pedido:'me ensina a arrumar a casa em 15 minutos' },
   { tipo:'lar', nome:'Antes de viajar', resumo:'Gás fechado, tomadas desligadas, lixo fora e a Leda de olho na casa.', pedido:'o que eu preciso conferir em casa antes de viajar?' },
   { tipo:'força', nome:'Mulher que voa', resumo:'Mulheres pilotam aviões, comandam países e fazem ciência. E fazem bolo também, se quiserem.', pedido:'me conta a história de uma mulher pioneira que inspire a gente' },
-  { tipo:'força', nome:'Um conselho para hoje', resumo:'Um conselho de vó para começar o dia com coragem.', pedido:'me dá um conselho de vó para hoje' }
+  { tipo:'força', nome:'Um conselho para hoje', resumo:'Um conselho prático para começar o dia com energia.', pedido:'me dá um conselho para hoje' }
 ];
 // 14/11/2026: a Leda edita as Receitas por voz (criar, editar, renomear, apagar); a lista fica salva neste aparelho
 let RECEITAS_LEDA = (()=>{ try{ const x = JSON.parse(localStorage.getItem('leda_receitas') || 'null'); if(Array.isArray(x) && x.every(r=> r && r.nome)) return x; }catch(e){} return RECEITAS_PADRAO.map(r=>({ ...r })); })();
@@ -702,7 +702,7 @@ window.ledaReceitas = {
 };
 const TIPOS_RECEITA = [['todas','Tudo'],['doce','Doces'],['salgado','Salgados'],['lar','Boas práticas do lar'],['força','Força e conselhos']];
 function _pedirParaLeda(texto){
-  const msg = 'Leda, ' + texto + '. Responda como uma vó que sabe tudo de cozinha e de casa: carinhosa, clara e direto ao ponto, em passos curtos.';
+  const msg = 'Leda, ' + texto + '. Responda com tom moderno e cordial, de quem entende tudo de cozinha e de casa: calorosa, clara e direto ao ponto, em passos curtos.';
   try{
     if(typeof conv !== 'undefined' && conv && conv.ws && conv.ws.readyState === 1){
       conv.ws.send(JSON.stringify({ clientContent: { turns: [{ role:'user', parts:[{ text: msg }] }], turnComplete: true } }));
