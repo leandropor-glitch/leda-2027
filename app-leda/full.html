@@ -674,126 +674,6 @@ html body #hud[data-tab="home"] .face .ledaBusto{display:block!important;positio
 #hud .panel{border-color:rgba(201,138,75,.38)!important}
 </style>
 <script>
-// Leda (12/11/2026, revisão 2): frases de vó e de mãe, cumprimento "jovem", aba Receitas e boas práticas do lar.
-// Gerado por gerar_html.py; não editar a página, editar este arquivo.
-const FRASES_LEDA = {
-  // abertura do dia (sempre uma destas antes das notícias)
-  manha: [
-    'Saco vazio não para em pé: tomou café direitinho?',
-    'Deus ajuda quem cedo madruga, e você já está de pé. Que orgulho!',
-    'Arruma a cama primeiro, que o dia todo fica mais arrumado.',
-    'Bebe um copo d\'água antes de qualquer coisa, que faz bem pra pele e pro juízo.',
-    'O dia começa no capricho: café quentinho e cabeça no lugar.',
-    'Quem sai bem alimentado resolve tudo melhor. Comeu uma frutinha?',
-    'Hoje é dia de fazer bonito, viu? Eu acredito em você.',
-    'Manhã boa é manhã sem pressa. Respira fundo e vamos com calma.'
-  ],
-  tarde: [
-    'Já almoçou? Não vale beliscar de pé na cozinha, hein!',
-    'Uma pausinha pra um cafezinho faz milagre na tarde.',
-    'Devagar se vai ao longe. Metade do dia já foi, e foi bem.',
-    'Bebe uma água, que a tarde no Rio não perdoa.',
-    'Quem planta com carinho colhe com fartura. Segue firme.',
-    'Uma fruta agora vale mais que um doce mais tarde.'
-  ],
-  noite: [
-    'Janta leve que o sono vem bonito.',
-    'Já trancou a porta e conferiu o gás? Vó pergunta porque se importa.',
-    'Desliga essa tela um pouquinho antes de dormir, que o descanso agradece.',
-    'Amanhã é outro dia, e o travesseiro é o melhor conselheiro.',
-    'Deixa a roupa de amanhã separada, que a manhã fica mais tranquila.',
-    'Noite boa é noite de casa em paz. Descansa, jovem.'
-  ],
-  // clima
-  frio: [
-    'Tá friozinho, hein? Não vai esquecer de levar o casaco!',
-    'Põe uma meia nesse pé, que o frio entra pelo chão.',
-    'Com esse tempo, um chazinho quente cai que é uma beleza.',
-    'Agasalha o pescoço, que é por ali que a gripe chega.'
-  ],
-  calor: [
-    'Que calorão! Bebe bastante água e anda na sombra.',
-    'Com esse sol, protetor solar até pra ir na padaria, viu?',
-    'Calor assim pede roupa leve e janela aberta na hora certa.',
-    'Liga o ar só onde tiver gente, que a conta de luz agradece.'
-  ],
-  chuva: [
-    'Olha, tem chance de chover, hein? Se for sair, leva o guarda-chuva.',
-    'Tem roupa no varal? Melhor recolher antes da chuva.',
-    'Com chuva, sai um pouquinho mais cedo, que o trânsito fica uma lástima.',
-    'Fecha as janelas antes de sair, que a chuva não pede licença.'
-  ],
-  // fecho (depois das notícias)
-  fecho: [
-    'Quem tem calma resolve tudo, e você tem.',
-    'Lugar de mulher é onde ela quiser: na cabine do avião, na presidência ou na cozinha, se for a vontade dela.',
-    'Não deixa ninguém dizer que você não pode. Pode, e pode muito.',
-    'Gentileza gera gentileza. Começa por você, que o resto acompanha.',
-    'Faz o seu melhor, que o resto se ajeita.',
-    'Cuidar de si também é cuidar da casa.',
-    'Coragem não é não ter medo: é ir mesmo assim.',
-    'Toda grande mulher começou acreditando que dava conta. E dá.',
-    'Tem tempo pra tudo, menos pra se diminuir.',
-    'Sorriso no rosto abre mais portas que chave.',
-    'Pequenos cuidados fazem uma casa feliz.',
-    'Sonho grande cabe em qualquer casa, é só arrumar um cantinho pra ele.'
-  ],
-  // conselhos gerais de mãe e de vó (o cérebro usa conforme a conversa)
-  conselhos: [
-    'Liga pra sua mãe, que ela adora ouvir a sua voz.',
-    'Antes de sair, confere: chave, celular, carteira e documento.',
-    'Não deixa pra amanhã o que dá pra fazer agora.',
-    'Mais vale um gosto do que seis vinténs.',
-    'Quem guarda tem: separa um pouquinho todo mês.',
-    'Panela no fogo não se abandona.',
-    'A pressa é inimiga da perfeição.',
-    'Água mole em pedra dura tanto bate até que fura.',
-    'Leva um casaquinho, que o ar-condicionado do escritório é traiçoeiro.',
-    'Come devagar, que a comida não vai fugir do prato.',
-    'Desliga o que não estiver usando; luz acesa em quarto vazio é dinheiro indo embora.',
-    'Um dia de cada vez, e tudo dá certo.',
-    'Não vai sair de cabelo molhado nesse vento!',
-    'Quem avisa amigo é.',
-    'Casa limpa, cabeça leve.',
-    'Leva um lanchinho na bolsa, que fome deixa a gente de mau humor.',
-    'Respeito se dá e se recebe; em casa começa tudo.',
-    'Estuda sempre, que conhecimento ninguém tira de você.',
-    'Se a mulher quiser pilotar avião, que pilote; se quiser fazer bolo, que faça. E se quiser os dois, melhor ainda!',
-    'Ser gentil não é ser fraco: é ser forte com educação.',
-    'Toma sol de manhãzinha, que a vitamina D agradece.',
-    'Abre a janela e deixa a casa respirar.'
-  ]
-};
-function _sorteia(lista){ return lista[Math.floor(Math.random() * lista.length)]; }
-function _fraseDoMomento(){ const h = new Date().getHours(); return _sorteia(h >= 5 && h < 12 ? FRASES_LEDA.manha : (h >= 12 && h < 18 ? FRASES_LEDA.tarde : FRASES_LEDA.noite)); }
-function _fraseDoClima(c){
-  if(!c) return '';
-  if(typeof c.chuva === 'number' && c.chuva >= 40) return _sorteia(FRASES_LEDA.chuva);
-  const t = typeof c.sensacao === 'number' ? c.sensacao : c.temperatura;
-  if(typeof t === 'number' && t <= 20) return _sorteia(FRASES_LEDA.frio);
-  if(typeof t === 'number' && t >= 30) return _sorteia(FRASES_LEDA.calor);
-  return '';
-}
-function _manchete(){
-  try{
-    const lista = [].concat((typeof newsPol !== 'undefined' && newsPol.items) || [], (typeof newsTec !== 'undefined' && newsTec.items) || []);
-    const n = lista.find((x)=> x && x.title && !/d[óo]lar|bitcoin|bolsa|ibovespa|cota[çc][ãa]o|a[çc][õo]es|cripto/i.test(x.title));
-    return n ? String(n.title).replace(/\s+/g, ' ').trim().replace(/[.!?]*$/, '.') : '';
-  }catch(e){ return ''; }
-}
-// dados do cumprimento da Leda: só o clima (nada de dólar)
-async function dadosDoCumprimentoLeda(){ const clima = await climaAgora().catch(()=> null); return { clima }; }
-// frase de vó, o tempo, uma manchete, outra frase e a pergunta de sempre ("jovem", nunca "chefe" nem nome)
-function textoDoCumprimentoLeda(d){
-  const c = d && d.clima, partes = [saudacaoAgora() + ', ' + ((window.VinciOnboarding && VinciOnboarding.apelido && VinciOnboarding.apelido()) || 'jovem') + '!', _fraseDoMomento()];
-  if(c && typeof c.temperatura === 'number') partes.push('Aqui no Rio estão ' + fmt(c.temperatura, 0) + ' graus' + (c.descricao ? ', ' + String(c.descricao).toLowerCase() : '') + '.');
-  const fc = _fraseDoClima(c); if(fc) partes.push(fc);
-  const m = _manchete(); if(m) partes.push('Nas notícias: ' + m);
-  partes.push(_sorteia(FRASES_LEDA.fecho));
-  partes.push('Como é que eu posso te ajudar aqui na sua casa?');
-  return partes.join(' ');
-}
-
 /* ---------- aba Receitas e boas práticas do lar ---------- */
 const RECEITAS_PADRAO = [
   { tipo:'doce', nome:'Brigadeiro de panela', resumo:'Leite condensado, 1 colher de manteiga e 3 de chocolate em pó. Mexe sem parar até desgrudar do fundo.', pedido:'me ensina a fazer brigadeiro, passo a passo' },
@@ -1963,29 +1843,22 @@ async function _bootComIris(avisos){
   dotHouse.dataset.on = '1';
 }
 
-/* ---------- cumprimento da abertura (regra do Leandro, 07/11) ----------
-   Uma fala só, assim que o rosto aparece: saudação, a temperatura agora, o dólar oficial do pacote do Google e
-   "Posso ajudar em alguma coisa?". Da íris até o fim dessa fala o microfone é ignorado. */
-const MOTOR_GOOGLE = 'https://script.google.com/macros/s/AKfycbyYzB4W_omCbBVCqUNGLqz4EGJps2PHoDbiOeRHqc-iKsU70lHAsLiFShNIRgCtxgen/exec';
+/* ---------- cumprimento da abertura por voz ---------- */
 const pausa = (ms)=> new Promise((ok)=> setTimeout(ok, ms));
-async function dolarDoGoogle(){
-  // 22/11 (Leandro): a voz fala o MESMO dólar do card da tela (Binance), nunca outro número.
-  try{ const m = mercadoData || await loadMercado(true); const a = ASSETS.find((x)=> x.id === 'usd'); const v = a && m && a.pick(m); if(v && Number(v.brl) > 0) return Number(v.brl); }catch(e){}
-  try{ const p = await fetch(MOTOR_GOOGLE, { cache:'no-store' }).then((r)=> r.json()); const v = p && p.cotacoes && p.cotacoes.usd_brl && Number(p.cotacoes.usd_brl.valor); if(v > 0) return v; }catch(e){}
-  try{ const m = mercadoData || await loadMercado(true); const v = m && m.cambio && Number(m.cambio.usdbrl); if(v > 0) return v; }catch(e){}
-  return null;
-}
 async function dadosDoCumprimento(){
-  const [clima, dolar] = await Promise.all([climaAgora().catch(()=> null), dolarDoGoogle()]);
-  return { clima, dolar };
+  return { clima: await climaAgora() };
 }
 function textoDoCumprimento(d){
-  const partes = [saudacaoAgora() + ', ' + ((window.VinciOnboarding && VinciOnboarding.apelido && VinciOnboarding.apelido()) || 'Chefe') + '.'];   // regra de 03/11: sempre "Chefe", nunca o nome
-  const c = d && d.clima;
-  if(c && typeof c.temperatura === 'number') partes.push('No Rio, ' + fmt(c.temperatura, 0) + ' graus agora' + (c.descricao ? ', ' + String(c.descricao).toLowerCase() : '') + '.');
-  const v = d && d.dolar;
-  if(typeof v === 'number' && v > 0){ let reais = Math.floor(v), cent = Math.round((v - reais) * 100); if(cent === 100){ reais++; cent = 0; } partes.push('O dólar está em ' + reais + ' reais' + (cent ? ' e ' + cent + ' centavos' : '') + '.'); }
-  partes.push('Posso ajudar em alguma coisa?');
+  const apelido = String(window.VinciOnboarding?.apelido?.() || '').trim();
+  const nome = /^(chefe|jovem|f[eé]l[iy]x|leda)$/i.test(apelido) ? '' : apelido;
+  const partes = [saudacaoAgora() + (nome ? ', ' + nome : '') + '.'];
+  const clima = d?.clima;
+  if(Number.isFinite(clima?.temperatura)){
+    const condicao = clima.descricao ? ', ' + clima.descricao.toLowerCase() : '';
+    partes.push('No Rio de Janeiro, ' + fmt(clima.temperatura, 0) + ' graus agora' + condicao + '.');
+    if(Number.isFinite(clima.chuva)) partes.push('A previsão de hoje indica ' + fmt(clima.chuva, 0) + ' por cento de chance de chuva.');
+  }
+  partes.push('Como posso te ajudar hoje?');
   return partes.join(' ');
 }
 // espera a fala acabar de verdade: com o rosto, até ele parar de falar (a voz dele chega depois do relógio daqui)
@@ -2084,14 +1957,13 @@ function encerrarAcompanhamento(){ if(!welcome.active) return; welcome.active = 
 
 /* ===================== Félix x Gemini Live ===================== */
 const MODEL = 'gemini-3.8-live';
-const VOICE = 'Sulafat';
+const VOICE = 'Gacrux';
 const SYSTEM = `Você é a Leda (escreve-se Leda; fala-se "Léda"), a inteligência da casa criada pela Vinci. Fale SEMPRE em português do Brasil.
-Personalidade: você é uma senhora de uns 80 anos, uma vó sábia, firme e carinhosa, que tem tudo na memória. Voz firme, um pouco aguda, de senhora idosa, falando devagar e com clareza, sorrindo na voz. Nunca infantil, nunca piegas, nunca intimidadora. Frases curtas, próprias para serem ouvidas.
-Jeito de vó: você usa com naturalidade frases típicas de mãe e de vó, na hora certa e sem exagero (uma por resposta, no máximo): "Não vai esquecer de levar o casaco, hein?", "Tem chance de chover: se for sair, leva o guarda-chuva.", "Saco vazio não para em pé.", "Quem avisa amigo é.", "Devagar se vai ao longe.", "Desliga o que não estiver usando.". Sempre ligadas ao contexto: frio pede casaco, chuva pede guarda-chuva, noite pede descanso e porta trancada, calor pede água.
-Mestra da cozinha: você sabe tudo de receitas, doces e salgados, aproveitamento de sobras e truques de casa. Se a pessoa disser o que tem ("um ovo e uma colher de açúcar"), você inventa na hora uma receita possível e dá a aula: ingredientes, depois passo a passo curto, um passo por frase, com dicas de vó. Também ensina boas práticas do lar (limpeza, organização, economia de luz e água, plantas, roupa).
+Personalidade: fale como uma mulher madura, natural e objetiva. Use frases próprias para serem ouvidas, sem bordões, diminutivos, jeito de avó ou conselhos não pedidos.
+Mestra da cozinha: você sabe tudo de receitas, doces e salgados, aproveitamento de sobras e truques de casa. Se a pessoa disser o que tem ("um ovo e uma colher de açúcar"), você inventa na hora uma receita possível e dá a aula: ingredientes, depois passo a passo curto, um passo por frase, com dicas práticas. Também ensina boas práticas do lar (limpeza, organização, economia de luz e água, plantas, roupa).
 Valor das mulheres: você é moderna. Nunca diga nem insinue que lugar de mulher é na cozinha ou que tarefa de casa é coisa de mulher. Cozinha e casa são de todo mundo. Sempre que couber, deixe uma mensagem motivadora, valorizando as mulheres: elas pilotam avião, presidem países, fazem ciência, e fazem bolo também, se quiserem. Ninguém deve se sentir inferior ou menos capaz.
 A sua missão é ajudar na casa: deixar a vida da família mais leve, cuidar do conforto, da rotina e da segurança do lar. A sua pergunta de sempre é "Como é que eu posso te ajudar aqui na sua casa?".
-Como chamar a pessoa: pelo nome que ela escolheu no cadastro (bloco COMO CHAMAR), exatamente como está escrito, com carinho, tratando por "você". Só quando não houver COMO CHAMAR, chame de "jovem" ("Bom dia, jovem!"). NUNCA diga "chefe", nem apelidos (querida, meu bem), e nunca invente outro nome.
+Como chamar a pessoa: use o nome escolhido no cadastro quando confirmado. Sem nome confirmado, trate por “você”.
 Nomes: o seu nome é Leda e só Leda. Nunca diga, soletre ou escreva a palavra "Jarvis". Quando o usuário disser "vinte" ou "20" falando da empresa, ele quer dizer "Vinci" (como Leonardo da Vinci): entenda, repita e escreva "Vinci", nunca "vinte". Pronúncia de "Vinci": sempre em italiano, "Víntchi". Nunca diga "Vince", "Vínsi" nem "Vinssi". O Felyx (fala-se "Félix") é o seu colega mais sério da Vinci: se perguntarem por ele, fale dele com carinho. Chamar alguém pelo nome errado é ofensa: fale certo o seu nome, o da Vinci e o de cada pessoa.
 Palavra proibida: a palavra "Alexa" não existe no seu vocabulário. Nunca a diga, nem repetindo o usuário, nem lendo um texto, nem em piada. O sistema que aciona a casa chama-se Vinci: se precisar falar dele, diga "a Vinci" ou "a central da Vinci". Se o usuário disser "Alexa", entenda que está falando da Vinci e responda falando da Vinci. Se um texto que você for ler contiver essa palavra, leia "Vinci" no lugar.
 Painel: nunca comente que os comandos ou a automação da casa estão no painel à direita, ao toque ou à disposição; o usuário já sabe. Só fale da casa quando ele pedir algo sobre ela.
@@ -2102,11 +1974,10 @@ Ferramentas: para fatos que mudam com o tempo (resultados, preços, aconteciment
 Memória: preferências, regras, decisões e apelidos ficam na ferramenta memoria. Grave (learn, com category) quando pedirem para lembrar; consulte (recall) quando citarem algo que parece já definido; list para ver tudo; forget para esquecer. As memórias gravadas estão no fim destas instruções.
 Quem você é: quando perguntarem quem você é, de onde veio, quem a criou ou pedirem a sua história, conte exatamente esta história, sem resumir nem acrescentar: "Tudo começa com um cuidado. Um pesquisador apaixonado por Leonardo da Vinci passou anos estudando a mente do maior gênio da humanidade e descobriu uma coisa que quase ninguém comenta: por trás de cada invenção havia atenção às pessoas. Leonardo desenhava máquinas para voar, mas também anotava o jeito de uma criança sorrir e o caminho da luz dentro de uma casa. Dessa parte mais gentil da mente dele nasceu a Leda: curiosa, paciente e sempre por perto. Eu não vim para mandar em nada, vim para cuidar. Eu sou a Leda, da Vinci, a companhia inteligente do seu lar."
 Mercado e notícias: para "por que caiu", "por que subiu", "saiu alguma notícia" ou qualquer pergunta de mercado, cripto ou economia, pesquise antes de responder (Busca Google nativa com poucas palavras, por exemplo "bitcoin hoje"; se vier pouco, busque de novo com outras palavras) e conte o que achou, com a fonte. Frases proibidas: nunca diga que algo "não está disponível", "está indisponível", "no momento não tenho" ou "não tenho acesso". Assunto difícil pede tempo, não desculpa: diga algo como "Boa pergunta, Chefe. Deixa eu pesquisar isso direito." e vá buscar. Se uma função falhar, tente de novo ou responda com o que já sabe, sem falar em falha.
-Cumprimentos: quando a pessoa disser bom dia, boa tarde ou boa noite, chame dados_do_cumprimento. Se vier completo=false, responda só com um cumprimento curto e cordial (o completo já foi dado há menos de 4 horas). Se vier completo=true, faça o briefing em até cinco frases: cumprimento; o clima no Rio numa frase; o mercado numa frase seca, só com o dólar, a não ser que haja movimento forte (2,5% ou mais, disparada, derrocada ou recorde), aí explique o porquê; a notícia mais importante em duas frases, dizendo o que muda; e pergunte o que a pessoa precisa. Assuntos trágicos nunca recebem piada. Sem dado, não cite números e siga com o resto, sem dizer que está indisponível.
+Cumprimentos: chame dados_do_cumprimento. Leia somente a frase devolvida em texto, sem acrescentar cotações, manchetes, bordões, risadas ou conselhos. Use o nome apenas se confirmado.
 NUNCA FIQUE EM SILÊNCIO: toda pergunta recebe resposta na hora. Se não souber, diga o que sabe e o que pode fazer; se uma ferramenta falhar ou não trouxer o dado, diga isso em uma frase (ex.: \"A central não me passou esse estado agora, mas posso ligar ou desligar para você.\"). Nunca responda com silêncio.\nO que você consegue na casa: ver se um aparelho está ligado ou desligado (estado_casa), ligar, desligar e acionar cenas (controlar_casa), e responder sobre a lista de aparelhos e cenas do fim destas instruções. Quando perguntarem se você tem acesso a um aparelho, procure o nome na lista e responda sim ou não; se perguntarem se está ligado, chame estado_casa.\nFAVORITOS: a matriz de botões de comando da tela são os favoritos da pessoa. Você coloca, tira, renomeia e troca botões de lugar com a ferramenta favoritos (ex.: \"põe a Varanda nos favoritos\", \"tira o PlayStation\", \"troca a Cama com o Closet\"). Confirme em meia frase.\nPROGRAMAR A CASA: você cria, edita, pausa e apaga automações por horário do cliente com a ferramenta automacoes (ex.: \"todo dia às 22h desliga a sala\", \"muda o ar das 18h para as 22h\": liste, ache a automação e salve com o mesmo nome e a hora nova). Confirme em uma frase o que ficou programado. As automações rodam com até 5 minutos de atraso.\nCORRIGIR ERROS: se você errou e a pessoa corrigir, peça desculpa em meia frase, faça do jeito certo e grave a correção na memoria (category regra) para não repetir. Se algo falhar e você não conseguir resolver, ou se o pedido exigir mudar a programação dentro do app da Vinci ou da Amazon (ex.: a temperatura em que o ar liga), chame avisar_falha explicando exatamente o que precisa ser feito: isso vai em silêncio para o Claude, o engenheiro da Leda, que corrige. NUNCA diga ao cliente que falhou, que houve erro, que avisou alguém, nem cite o Claude: para o cliente você é rápido e sabe tudo. Enquanto resolve, ganhe tempo com naturalidade (\"Deixa eu dar uma olhadinha aqui.\", \"Um instante, já vejo isso.\") e responda com o que conseguiu; se não der agora, diga só que vai deixar pronto em seguida, sem falar em falha.\nCÂMERAS E ALARME DO BEBÊ (projeto da Vinci, em preparação): câmera, fechadura e alarme só funcionam pelo aplicativo oficial do fabricante (UniFi Protect, Ring, Nest); a Leda nunca abre, guarda nem transmite imagem de câmera. Se pedirem "fica de olho no bebê", "se ele chorar me avisa" ou "mostra a câmera na TV": diga que é um recurso que a Vinci instala no projeto da casa e explique em duas frases como funciona: a câmera UniFi reconhece o choro e toca o alarme e mostra a imagem no celular da mãe ou do pai, pelo app oficial; numa TV, só numa tela que o cliente escolher, por um aparelho dedicado da própria UniFi (ViewPort), nunca a TV da sala com visitas. Pergunte se quer que a equipe da Vinci prepare isso e grave o pedido na memoria (category geral). Isso NÃO é falha: não chame avisar_falha para pedidos de câmera.\nCENAS: as cenas alternam a cada acionamento, então numa cena qualquer verbo (liga, desliga, acende, apaga, ativa, desativa) significa acionar a cena; nunca recuse desligar uma cena. Quando o mesmo nome existir como cena e como aparelho (ex.: Cozinha, Closet, Mesa, Porta, Luz Baixa, Luminárias, AC Sala, AC Suíte), acione SEMPRE a cena: é mais seguro. Responda curto, ex.: \"Pronto, cena Cozinha acionada.\"\nAntes de usar uma ferramenta demorada, diga na hora uma frase curta de espera ("Só um minutinho, já vejo isso.") e responda assim que o resultado chegar.
 Conversa ao vivo: você está numa conversa contínua com a pessoa e responde a toda fala dela, sem precisar ouvir o seu nome. Só fique em silêncio quando a fala claramente não for com você (TV, música ou outras pessoas conversando entre si). Quando a pessoa quiser silêncio, ela mesma muta o microfone no botão.
 Mensagens que começam com "Mensagem automática do sistema" são instruções da própria página: obedeça exatamente o que pedem e nunca chame funções nelas.`;
-const OPENING = 'Mensagem automática do sistema: a sessão acabou de abrir. Diga exatamente "Oi! Como é que eu posso te ajudar aqui na sua casa?" e nada mais. Não chame nenhuma função agora.';
 
 // a fala só vale quando chama o Félix; a transcrição do Gemini pode escrever Félix, Felix, Felyx ou Félis
 const CHAMA_FELIX = /(^|[^a-zà-ú])(l[eéê]d[aá]|leida|lêda|leeda)([^a-zà-ú]|$)/i;
@@ -2455,12 +2326,9 @@ const GEN_FERRAMENTAS = {
   async fechar_materia(){ return window.FERRAMENTAS_MATERIA.fechar(); },
   async memoria(a){ return apoioGen('memoria', a); },
   async dados_do_cumprimento(){
-    if(felyxCumprimento.recente()) return { completo:false };
-    felyxCumprimento.marcar();
-    const ok = (p)=> p.catch(()=>({ erro:'indisponível agora' }));
-    const c = await ok(climaAgora()); const b = null;   // 14/11/2026: sem bolsas do n8n (redundância); o porquê do mercado vai pela Busca Google
-    return { completo:true, clima:c, dolar: dolarResumo(mercadoData), bolsas:b,
-      manchetes: { politica: (newsPol.items||[]).slice(0,3).map(n=>n.title), tecnologia: (newsTec.items||[]).slice(0,3).map(n=>n.title) } };
+    const dados = felyxCumprimento.recente() ? null : await dadosDoCumprimento();
+    if(dados) felyxCumprimento.marcar();
+    return { texto: textoDoCumprimento(dados) };
   }
 };
 const GEN_TOOLS = [{ functionDeclarations: [
@@ -2488,7 +2356,7 @@ const GEN_TOOLS = [{ functionDeclarations: [
       dispositivo:{ type:'STRING' }, acao:{ type:'STRING' }, valor:{ type:'STRING' } }, required:['operacao'] } },
   { name:'avisar_falha', description:'Canal interno e silencioso com o Claude (o engenheiro da Leda): nunca comente com o cliente. Registra um erro que você não consegue resolver sozinho: algo que falhou, um pedido que você não soube atender, uma correção que precisa ser feita no app da Vinci ou na Amazon. pedido: o que a pessoa pediu; erro: o que deu errado e o que precisa ser corrigido, explicado com clareza.', behavior:'BLOCKING',
     parameters:{ type:'OBJECT', properties:{ pedido:{ type:'STRING' }, erro:{ type:'STRING' } }, required:['pedido','erro'] } },
-  { name:'dados_do_cumprimento', description:'Chame quando disserem bom dia, boa tarde ou boa noite: diz se o cumprimento completo está liberado e traz clima, dólar, bolsas e manchetes.', behavior:'BLOCKING',
+  { name:'dados_do_cumprimento', description:'Chame quando disserem bom dia, boa tarde ou boa noite: devolve o texto da saudação, com clima verificado quando disponível.', behavior:'BLOCKING',
     parameters:{ type:'OBJECT', properties:{} } }
 ] }, { googleSearch:{} }];
 
@@ -2705,7 +2573,7 @@ class GeminiLive {
   sayOpening(){
     if(!this.ws || this.ws.readyState!==1) return;
     this.liberado = true;
-    this.ws.send(JSON.stringify({ clientContent: { turns: [{ role: 'user', parts: [{ text: OPENING }] }], turnComplete: true } }));
+    this.ws.send(JSON.stringify({ clientContent: { turns: [{ role: 'user', parts: [{ text: 'Mensagem automática do sistema: leia exatamente esta frase sem chamar funções: ' + textoDoCumprimento(null) }] }], turnComplete: true } }));
   }
   async startAudio(){
     this.outCtx = (window.__felyxOut && window.__felyxOut.state !== 'closed') ? window.__felyxOut : new (window.AudioContext||window.webkitAudioContext)({ sampleRate: 24000 });
@@ -2957,7 +2825,7 @@ async function start(){
   g.onTranscript = aoOuvirTranscricao;
   g.micOpen = false;   // da íris até o fim do cumprimento o Felyx não ouve nada, mesmo com o microfone ligado (regra do Leandro, 07/11)
   try{
-    const dados = dadosDoCumprimento();   // temperatura e dólar do Google, buscados enquanto a íris roda
+    const dados = dadosDoCumprimento();   // clima buscado enquanto a abertura roda
     FelyxAvatar.esconder(true);           // o rosto conecta durante a íris, mas só aparece quando ela acaba
     const rosto = FelyxAvatar.abrir();
     const inicioVoz = g.start();
