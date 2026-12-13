@@ -524,7 +524,6 @@ const TOKEN_URL = N8N + '/felyx-pre-vps/felix/token';
 const PERGUNTA_URL = N8N + '/felyx-pre-vps/felix/pergunta';
 const MOTOR_URL = 'https://script.google.com' + '/macros/s/' + 'AKfycbyYzB4W_omCbBVCqUNGLqz4EGJps2PHoDbiOeRHqc-iKsU70lHAsLiFShNIRgCtxgen' + '/exec';
 const MERCADO_URL = N8N + '/felix/mercado';
-const NOTICIAS_URL = N8N + '/felix/noticias';
 const WHATSAPP = '5521967789150';
 const $ = (s, r) => (r || document).querySelector(s);
 const $$ = (s, r) => [...(r || document).querySelectorAll(s)];
@@ -807,30 +806,6 @@ function renderNoticias(){
   const d = noticias.tecnologia[0] || noticias.politica[0];
   if (d){ $('#dTitulo').textContent = d.title; $('#destaque').dataset.ed = noticias.tecnologia[0] ? 'tecnologia' : 'politica'; $('#destaque').dataset.k = '0'; }
 }
-async function carregarNoticias(){
-  try{
-    const r = await fetch(MOTOR_URL, { cache: 'no-store' });
-    const j = await r.json();
-    const n = j.noticias || j;
-    if(!n || (!n.politica && !n.destaques)) throw 0;
-    const limpar = (t, f) => { let s = String(t||'').trim(); if(f && s.endsWith(' - '+f)) s = s.slice(0, -(' - '+f).length).trim(); return s; };
-    const conv = (arr) => (arr||[]).slice(0, 6).map(x=>({ title: limpar(x.titulo||x.title, x.fonte||x.source), link: x.link, source: x.fonte||x.source||'Google', date: x.horario||x.date }));
-    noticias = {
-      politica: conv(n.politica),
-      tecnologia: conv(n.tecnologia),
-      destaques: conv(n.destaques),
-      economia: conv(n.economia)
-    };
-    renderNoticias();
-  }catch(e){
-    try{
-      const j = await fetch(NOTICIAS_URL, { cache: 'no-store' }).then((r) => r.json());
-      if (!j || !j.ok) throw 0;
-      noticias = { politica: (j.politica || []).slice(0, 6), tecnologia: (j.tecnologia || []).slice(0, 6) };
-      renderNoticias();
-    }catch(e2){ if (!noticias.tecnologia.length) $('#news').innerHTML = '<p class="kick" style="letter-spacing:0">notícias indisponíveis</p>'; }
-  }
-}
 $$('[data-n]').forEach((b) => b.addEventListener('click', () => { editoria = b.dataset.n; $$('[data-n]').forEach((x) => x.setAttribute('aria-selected', x === b ? 'true' : 'false')); renderNoticias(); }));
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-ed][data-k]'); if (!b) return;
@@ -1016,7 +991,7 @@ function gravarIA(v){ store.set(chaveIA(), v); $('#ajIA').checked = v === true; 
 function urlDoFull(search = ''){
   const q = new URLSearchParams(search);
   q.delete('cerebro'); q.delete('modo');
-  q.set('v', '20261213-max5');
+  q.set('v', '20261213-controles');
   return 'full.html?' + q.toString();
 }
 function irParaGen(){
@@ -1623,7 +1598,7 @@ async function abrirApp(){
   $('#app').hidden = false;
   layout(); estado('idle', saudacao().toUpperCase() + ', CHEFE');
   $('#saud').textContent = saudacao() + ', Chefe.';
-  carregarMercado(); carregarNoticias(); carregarClima(); carregarCasa();
+  carregarMercado(); carregarClima(); carregarCasa();
   // pergunta a permissão de IA logo na primeira abertura; o app nativo (Siri, atalhos) segue a mesma escolha
   $('#ajIA').checked = iaAceita(); avisarNativo('ia', { aceito: iaAceita() });
   if (store.get(chaveIA(), null) === null) permissaoIA();
@@ -1631,7 +1606,6 @@ async function abrirApp(){
   try{ const token = tokenSessao(); const j = await api('sessao', { token }); if(token !== tokenSessao()) return; if (j.ok){ sessao.nome = j.nome || sessao.nome; sessao.demo = !!j.demo; store.set('felyx.sessao', sessao); $('#ajNome').textContent = sessao.nome; } else if (j.ok === false && j.erro === 'sessao'){ toast('Sua sessão expirou. Entre de novo.'); limparSessaoLocal(); } }catch(e){}
 }
 setInterval(() => { if (document.visibilityState === 'visible' && sessao){ carregarMercado(); } }, 5 * 60e3);
-setInterval(() => { if (document.visibilityState === 'visible' && sessao){ carregarNoticias(); } }, 30 * 60e3);
 setInterval(() => { if (document.visibilityState === 'visible' && sessao){ carregarCasa(true); } }, 10 * 60e3);   // mantém o indicador da casa honesto
 requestAnimationFrame(animarBarras);
 sessaoCliente.start(recuperada => {

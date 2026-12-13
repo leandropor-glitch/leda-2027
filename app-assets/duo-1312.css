@@ -50,14 +50,9 @@ html body #hud#hud#hud#hud#hud#hud#hud#hud#hud#hud#hud#hud#hud#hud#hud#hud[data-
 @media (min-width:700px){html body #hud#hud#hud#hud#hud#hud#hud#hud#hud#hud#hud#hud#hud#hud#hud#hud[data-tab="rooms"] .duo-house-top{grid-template-columns:minmax(min-content,1fr) minmax(0,max-content)!important}}
 @layer vinciLayout {
   #hud #newsPol {display:none!important}
-  #hud[data-tab="dashboard"]>.stage {inset-inline:10px!important; width:auto!important; max-width:none!important;grid-template-areas:"av mk" "av clima" "n2 n2" "fav fav" "c4d c4d"!important}
-  #hud[data-tab="dashboard"] #newsTec {display:flex!important; grid-area:n2!important}
-  #hud[data-tab="dashboard"] #newsTec .slide:nth-of-type(-n+4){display:flex!important}
-  #hud[data-tab="dashboard"] #newsTec .slide:nth-of-type(n+5){display:none!important}
-  @media(max-width:599px){#hud[data-tab="dashboard"] #newsTec .slide:nth-of-type(-n+4){display:grid!important;grid-template-columns:108px minmax(0,1fr)!important}}
+  #hud[data-tab="dashboard"]>.stage {inset-inline:10px!important; width:auto!important; max-width:none!important;grid-template-areas:"av mk" "av clima" "fav fav" "c4d c4d"!important}
   @media(min-width:840px) and (orientation:landscape),(min-width:1100px) {
-    #hud[data-tab="dashboard"]>.stage {grid-template-areas:"av av av mk mk mk mk clima clima clima clima clima" "n2 n2 n2 n2 n2 n2 n2 n2 n2 n2 n2 n2" "fav fav fav fav fav fav fav fav fav fav fav fav" "c4d c4d c4d c4d c4d c4d c4d c4d c4d c4d c4d c4d"!important}
-    #hud[data-tab="dashboard"] #newsTec .slides {grid-template-columns:repeat(4,minmax(0,1fr))!important}
+    #hud[data-tab="dashboard"]>.stage {grid-template-areas:"av av av mk mk mk mk clima clima clima clima clima" "fav fav fav fav fav fav fav fav fav fav fav fav" "c4d c4d c4d c4d c4d c4d c4d c4d c4d c4d c4d c4d"!important}
   }
   #hud[data-tab="receitas"]>#receitas {inset-inline:10px!important;width:auto!important;max-width:none!important;padding-inline:4px!important;box-sizing:border-box!important}
   #receitas :is(.rcTopo,.rcFiltro,.rcLista){max-width:none!important}
