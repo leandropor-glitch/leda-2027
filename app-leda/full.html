@@ -770,7 +770,7 @@ html body #hud .face img{-webkit-mask-image:none!important;mask-image:none!impor
 </style>
 <script src="../app/rosto-simli-adaptador.js?v=20261209d"></script>
 <script src="simli-encaixe.js?v=20261209c" defer></script>
-<link rel="stylesheet" href="tema-2027.css?v=20261212-claude2"><script src="tema-2027.js?v=1"></script><style id="abas-2027">
+<link rel="stylesheet" href="tema-2027.css?v=20261213-max5"><script src="tema-2027.js?v=20261213-max5"></script><style id="abas-2027">
 html body #hud>.appTabs{grid-template-columns:repeat(5,minmax(0,1fr))!important}
 html body #hud>.appTabs button{min-width:0;padding-inline:2px;white-space:nowrap}
 @media(max-width:380px){
@@ -881,7 +881,7 @@ html body #hud>.appTabs button[data-tab-target="casa4d"]{--ic:url("data:image/sv
   <section id="receitas" aria-label="Receitas e boas práticas do lar"></section>
   <section class="panel casa4d" id="casa4dP" role="tabpanel" aria-label="Casa 4D">
     <div class="ph"><span class="k"><i></i>Casa 4D</span></div>
-    <a class="c4dBtn" href="casa4d/">Abrir Casa 4D</a>
+    <a class="c4dBtn" href="casa4d/?v=20261213-max5">Abrir Casa 4D</a>
     <button class="pb" id="casa4dConnect" type="button">Vincular sua casa na aba Casa</button>
   </section>
   <nav class="appTabs" role="tablist" aria-label="Navegação principal">
@@ -907,7 +907,7 @@ html body #hud>.appTabs button[data-tab-target="casa4d"]{--ic:url("data:image/sv
 <script src="iris-sons.js"></script>
 <script src="iris.js"></script>
 <script src="esqueci-senha.js"></script>
-<script src="../vinci/pre-vps/onboarding-ui.js?v=casa-20261205c"></script><script src="../vinci/pre-vps/liveavatar-contract.js"></script><script src="../vinci/pre-vps/house-display-adapter.js"></script><script src="duo-house-v2.js?v=ctl-20261212"></script><script src="cenas-casas.js?v=ar-1803e"></script><script src="conta-produto.js?v=ar-1803e"></script><script src="controle-ar.js?v=ar-1803i"></script><script src="casa-servidor.js?v=leda-google-20261209"></script><script src="duo-google-house.js?v=leda-rapido-20261209b"></script><script src="google-house-ui.js?v=leda-google-20261209"></script><script src="google-extra.js?v=20261210a"></script><script src="house-import.js?v=google-amazon-20261204d"></script><script src="house-import-ui.js?v=sem-print-20261209"></script><script src="duo-house-voice.js?v=20261127-v1"></script><script src="../vinci/pre-vps/onboarding-contexto.js"></script><script src="../vinci/pre-vps/contexto-adapter.js"></script>
+<script src="../vinci/pre-vps/onboarding-ui.js?v=casa-20261205c"></script><script src="../vinci/pre-vps/liveavatar-contract.js"></script><script src="../vinci/pre-vps/house-display-adapter.js"></script><script src="duo-house-v2.js?v=20261213-max5"></script><script src="cenas-casas.js?v=ar-1803e"></script><script src="conta-produto.js?v=ar-1803e"></script><script src="controle-ar.js?v=ar-1803i"></script><script src="casa-servidor.js?v=leda-google-20261209"></script><script src="duo-google-house.js?v=leda-rapido-20261209b"></script><script src="google-house-ui.js?v=leda-google-20261209"></script><script src="google-extra.js?v=20261210a"></script><script src="house-import.js?v=google-amazon-20261204d"></script><script src="house-import-ui.js?v=sem-print-20261209"></script><script src="duo-house-voice.js?v=20261127-v1"></script><script src="../vinci/pre-vps/onboarding-contexto.js"></script><script src="../vinci/pre-vps/contexto-adapter.js"></script>
 <script>
 /* =====================================================================
    Felyx — interface HUD oficial (15/10/2026)
@@ -1337,7 +1337,10 @@ class NewsPanel {
         <div class="shade"></div>
         <div class="cap"><div class="src">${esc(n.source||'')}${n.cat ? ' · '+esc(n.cat) : ''}${n.date ? ' · '+esc(timeAgo(n.date)) : ''}</div><div class="tt">${esc(n.title)}</div></div>
       </a>`).join('') + '<div class="bar"></div><div class="tag" data-tag></div>';
-    this.slides.querySelectorAll('img[data-fonte]').forEach((img)=>img.addEventListener('error', ()=>{ const d = document.createElement('div'); d.className = 'noimg'; d.textContent = img.dataset.fonte; img.replaceWith(d); }, { once: true }));
+    this.slides.querySelectorAll('img[data-fonte]').forEach((img,k)=>img.addEventListener('error', ()=>{
+      const local = new URL('../app/noticias/tec-' + (k % 6 + 1) + '.jpg',location.href).href;
+      if(img.src !== local) img.src = local;
+    }, { once: true }));
     this.dots.innerHTML = list.map(()=>'<i></i>').join('');
     this.next(true);
   }
@@ -1383,10 +1386,10 @@ async function buscarNoticias(){
   try{
     const [r, fotos] = await Promise.all([fetch(NOTICIAS_URL, { cache:'no-store' }), fotosNoticias()]); const bruto = await r.json();
     const conv = (l, cat) => (l||[]).map(n => n.title ? n : { title:n.titulo, link:n.link, source:n.fonte, date:n.horario, image:n.foto||n.image||n.imagem, cat });
-    const j = bruto && { ok: bruto.ok, politica: conv((bruto.politica||[]).concat(bruto.destaques||[]), 'política'), tecnologia: conv((bruto.tecnologia||[]).concat(bruto.economia||[]), 'tecnologia') };
+    const j = bruto && { ok: bruto.ok, politica: [], tecnologia: conv(bruto.tecnologia, 'tecnologia') };
     if(!j || !j.ok) throw new Error('ponte sem notícias');
-    j.politica = comFoto(j.politica, fotos, 'pol', 5); j.tecnologia = comFoto(j.tecnologia, fotos, 'tec', 6);
-    ultimasNoticias = j; newsPol.set(j.politica); setTimeout(()=>newsTec.set(j.tecnologia), 1200);
+    j.tecnologia = comFoto(j.tecnologia, fotos, 'tec', 6);
+    ultimasNoticias = j; newsTec.set(j.tecnologia);
   }catch(e){
     if(!newsPol.items.length) newsPol.slides.innerHTML = '<div class="empty">notícias indisponíveis</div>';
     if(!newsTec.items.length) newsTec.slides.innerHTML = '<div class="empty">notícias indisponíveis</div>';
@@ -1438,6 +1441,11 @@ function renomearSala(velho,novo){VinciHouseV2.renameRoom(velho,novo);if(salas.e
 function salvarSala(){const novo=document.getElementById('rmName').value.trim().slice(0,22);if(!novo)return;const velho=salaEditando;salas.pavDe=salas.pavDe||{};{const pv=document.getElementById('rmPav').value;if(velho&&velho!==novo)delete salas.pavDe[velho];if(pv)salas.pavDe[novo]=pv;else delete salas.pavDe[novo];}salas.ocultas=salas.ocultas.filter(c=>c!==novo);if(!velho){if(!salas.extras.includes(novo))salas.extras.push(novo);}else if(velho!==novo)renomearSala(velho,novo);roomActive=novo;try{localStorage.setItem(roomStoreKey,novo)}catch(e){}saveSalas();saveTiles();fecharSala();renderMatrix();}
 function excluirSala(){const c=salaEditando;if(!c)return;if(salas.extras.includes(c))salas.extras=salas.extras.filter(x=>x!==c);else salas.ocultas.push(c);tiles.forEach(t=>{if(t.s===c||roomForTile(t)===c)t.s=roomConfig.semComodo||'Sem ambiente';});saveSalas();saveTiles();fecharSala();renderMatrix();}
 try{localStorage.removeItem('felyx.tab')}catch(e){}document.getElementById('hud').dataset.tab='home';scrollTo(0,0);
+// Levar apenas o tipo de tela para a planta e voltar na mesma revisão do app.
+{
+  const p = new URLSearchParams(location.search).get('p');
+  if (['ios','ipad','mac','vision','android'].includes(p)) document.querySelector('.c4dBtn').href += '&p=' + p;
+}
 document.getElementById('casa4dConnect').addEventListener('click', () => document.querySelector('[data-tab-target="rooms"]').click());
 document.querySelectorAll('[data-tab-target]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('hud').dataset.tab=b.dataset.tabTarget;document.querySelectorAll('[data-tab-target]').forEach(x=>x.setAttribute('aria-selected',x===b?'true':'false'));try{localStorage.setItem('felyx.tab',b.dataset.tabTarget)}catch(e){}renderMatrix()}));
 fetch('../vinci/comodos.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j){roomConfig={...j,semComodo:"Sem ambiente"};renderMatrix()}}).catch(()=>{});
@@ -1515,7 +1523,7 @@ function renderMatrix(){
   tiles=tiles.filter(t=>window.VinciGoogleHousePermittedTile?.(t)===true);
   limparEstadosDeCena();renderRoomTabs();
   const naSala=document.getElementById('hud').dataset.tab==='rooms', ordem=tiles.map((t,i)=>i).sort((a,b)=>naSala?0:(tiles[b].fav?1:0)-(tiles[a].fav?1:0));
-  gridEl.innerHTML = ordem.filter(i=>(naSala||editMode||tiles[i].fav)&&!coTile(tiles[i])).map((i)=>{const t=tiles[i],cena=isSceneTile(t),room=roomForTile(t),fora=(naSala&&(roomActive==='Favoritos'?!t.fav:room!==roomActive))||(naSala&&pavAtivo&&!salaNoPav(room))||(!editMode&&!t.n);return `<button class="tile${cena ? ' scene-command' : ''}${t.fav?' fav':''}${t.ctl?' ctl':''}" type="button" data-i="${i}" data-room="${esc(room)}" ${fora?'hidden':''} ${t.n ? '' : 'data-empty="1"'} ${cena&&t.googleExecutable===false?'data-indisp="1" ':''}${cena ? 'data-scene="1"' : (t.f2 ? 'data-toggle="1" data-on="'+(tileOn[i]?'1':'0')+'"' : '')} title="${esc(!cena && t.f2 ? (tileOn[i] ? t.f2 : t.f) : (t.f||'vazio'))}">${t.ctl?'<span class="ctlTag">controle</span>':''}${tipoControle(t)||t.ctl||t.googleTipo==='ar'?RC_ICO:''}<span>${t.n ? esc(t.n) : '+'}</span>${cena?'<span class="scene-result" aria-live="polite"></span>':''}</button>`}).join('') + (editMode ? '<button class="tile addTile" type="button" data-add="1" aria-label="Adicionar">+</button>' : '');
+  gridEl.innerHTML = ordem.filter(i=>(naSala||editMode||tiles[i].fav)&&!coTile(tiles[i])).map((i)=>{const t=tiles[i],cena=isSceneTile(t),room=roomForTile(t),fora=(naSala&&document.documentElement.hasAttribute('data-casa-max'))?(!t.n||!!t.houseRemoved):(naSala&&(roomActive==='Favoritos'?!t.fav:room!==roomActive))||(naSala&&pavAtivo&&!salaNoPav(room))||(!editMode&&!t.n);return `<button class="tile${cena ? ' scene-command' : ''}${t.fav?' fav':''}${t.ctl?' ctl':''}" type="button" data-i="${i}" data-room="${esc(room)}" ${fora?'hidden':''} ${t.n ? '' : 'data-empty="1"'} ${cena&&t.googleExecutable===false?'data-indisp="1" ':''}${cena ? 'data-scene="1"' : (t.f2 ? 'data-toggle="1" data-on="'+(tileOn[i]?'1':'0')+'"' : '')} title="${esc(!cena && t.f2 ? (tileOn[i] ? t.f2 : t.f) : (t.f||'vazio'))}">${t.ctl?'<span class="ctlTag">controle</span>':''}${tipoControle(t)||t.ctl||t.googleTipo==='ar'?RC_ICO:''}<span>${t.n ? esc(t.n) : '+'}</span>${cena?'<span class="scene-result" aria-live="polite"></span>':''}</button>`}).join('') + (editMode ? '<button class="tile addTile" type="button" data-add="1" aria-label="Adicionar">+</button>' : '');
   renderRoomTabs(); renderPavimentos();
 }
 renderMatrix();
@@ -3047,7 +3055,7 @@ VinciHouseV2.bind({getTiles:()=>tiles,setTiles:v=>{tiles=v},getRoom:()=>roomActi
 
 <link rel="stylesheet" href="layout-20261127.css?v=card-inset-20261127b">
 <script src="layout-20261127.js?v=2" defer></script><script src="../vinci/pre-vps/ia-padrao.js" data-ia="leda"></script><script src="../vinci/pre-vps/paineis-google.js"></script><link rel="stylesheet" href="../app-assets/abas-layout.css?v=20261127-tabs1">
-<link rel="stylesheet" href="duo-layout-v2.css?v=foto-conta-20261203"><link rel="stylesheet" href="duo-avatar-v2.css?v=20261127-ombros-paisagem"><script src="duo-layout-v2.js?v=duo-conta-lateral" defer></script>
+<link rel="stylesheet" href="duo-layout-v2.css?v=foto-conta-20261203"><link rel="stylesheet" href="duo-avatar-v2.css?v=20261127-ombros-paisagem"><script src="duo-layout-v2.js?v=20261213-max5" defer></script>
 <script src="../app-assets/house-editor.js?v=20261212-cards"></script>
 <script>
 VinciHouseEditor.bind({getTiles:()=>tiles,getRooms:()=>listaSalas(),getSalas:()=>salas,
@@ -3090,7 +3098,7 @@ html body #hud#hud#hud#hud#hud#hud#hud .news .slide img{position:absolute!import
 /* 10/12/2026 noite (blueprint): o Hoje da Leda mostra só as notícias do dia; sem o card de Tecnologia. */
 html body #hud#hud#hud#hud#hud#hud#hud#hud#hud #newsTec{display:none!important}
 </style>
-<link rel="stylesheet" href="../app-assets/cards-1112.css?v=20261213-bandeja"><link rel="stylesheet" href="../app-assets/hoje-1112.css?v=20261213-rosto"><script src="../app-assets/hoje-1112.js?v=20261212-claude2" defer></script><script src="../app-assets/cards-1112.js?v=20261213-pares-claude" defer></script><link rel="stylesheet" href="../app-assets/casa-max.css?v=20261213-abas"><script src="../app-assets/casa-max.js?v=20261213-abas" defer></script><link rel="stylesheet" href="../app-assets/duo-1312.css?v=20261213a"><script src="../app-assets/duo-1312.js?v=20261213a" defer></script>
+<link rel="stylesheet" href="../app-assets/cards-1112.css?v=20261213-max5"><link rel="stylesheet" href="../app-assets/hoje-1112.css?v=20261213-rosto"><script src="../app-assets/hoje-1112.js?v=20261212-claude2" defer></script><script src="../app-assets/cards-1112.js?v=20261213-max5" defer></script><link rel="stylesheet" href="../app-assets/casa-max.css?v=20261213-max5"><script src="../app-assets/casa-max.js?v=20261213-max5" defer></script><link rel="stylesheet" href="../app-assets/duo-1312.css?v=20261213-max5"><script src="../app-assets/duo-1312.js?v=20261213a" defer></script>
 <style id="vinci-smart-glass-v2">
 html body #hud#hud#hud#hud#hud#hud#hud#hud[data-tab="rooms"] #matrix {
   gap: 4px !important;

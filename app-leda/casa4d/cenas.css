@@ -1,5 +1,5 @@
 :root{--bg:#07090d;--panel:#0f131a;--line:#ffffff1a;--txt:#f3f5f8;--mut:#9aa3b2;--acc:#5fe1ff;--acc2:#3d8bff;--on:#ffc560}
-html[data-marca=felyx]{--bg:#06070a;--panel:#0d0f0a;--line:#2a2e1c;--acc:#d6ff1a;--acc2:#b8e000;--mut:#a2a596}
+html[data-marca=leda]{--bg:#291b16;--panel:#2c190e;--line:#5d3924;--acc:#ff8939;--acc2:#fd7d26;--mut:#c9a989}
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #app{display:flex;flex-direction:column;min-height:100svh;max-width:1400px;margin:0 auto}
