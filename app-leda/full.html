@@ -1365,13 +1365,27 @@ function loadNoticias(force){
   noticiasVoo = buscarNoticias().finally(()=>{ noticiasVoo = null; });
   return noticiasVoo;
 }
+/* 13/12/2026 (Leandro): o feed traz as manchetes sem foto. A foto da própria matéria vem do arquivo do servidor da Vinci;
+   quando a matéria não tem, entra a foto ilustrativa do tema. Antes, manchete sem foto era descartada e a aba ficava vazia. */
+const NOTICIAS_FOTOS_URL = 'https://ia.uservinci.com/vinci/noticias-fotos.json';
+const chaveNoticia = t => String(t || '').replace(/\s+[-|]\s+[^-|]{2,40}$/, '').normalize('NFKD').replace(/[^\x00-\x7f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().slice(0, 120);
+async function fotosNoticias(){
+  const c = new AbortController(), t = setTimeout(()=>c.abort(), 6000);
+  try{ const r = await fetch(NOTICIAS_FOTOS_URL, { cache:'no-store', signal:c.signal }); return r.ok ? (await r.json()) || {} : {}; }catch(e){ return {}; }finally{ clearTimeout(t); }
+}
+const comFoto = (l, fotos, tema, total) => l.map((n, k)=>{
+  if(typeof n.image === 'string' && /^https:\/\//.test(n.image)) return n;
+  const f = fotos[chaveNoticia(n.title)];
+  return { ...n, image: /^https:\/\//.test(String(f || '')) ? f : new URL('../app/noticias/' + tema + '-' + (k % total + 1) + '.jpg', location.href).href };
+});
 async function buscarNoticias(){
   noticiasAt = Date.now();
   try{
-    const r = await fetch(NOTICIAS_URL, { cache:'no-store' }); const bruto = await r.json();
+    const [r, fotos] = await Promise.all([fetch(NOTICIAS_URL, { cache:'no-store' }), fotosNoticias()]); const bruto = await r.json();
     const conv = (l, cat) => (l||[]).map(n => n.title ? n : { title:n.titulo, link:n.link, source:n.fonte, date:n.horario, image:n.foto||n.image||n.imagem, cat });
     const j = bruto && { ok: bruto.ok, politica: conv((bruto.politica||[]).concat(bruto.destaques||[]), 'política'), tecnologia: conv((bruto.tecnologia||[]).concat(bruto.economia||[]), 'tecnologia') };
     if(!j || !j.ok) throw new Error('ponte sem notícias');
+    j.politica = comFoto(j.politica, fotos, 'pol', 5); j.tecnologia = comFoto(j.tecnologia, fotos, 'tec', 6);
     ultimasNoticias = j; newsPol.set(j.politica); setTimeout(()=>newsTec.set(j.tecnologia), 1200);
   }catch(e){
     if(!newsPol.items.length) newsPol.slides.innerHTML = '<div class="empty">notícias indisponíveis</div>';
@@ -3076,7 +3090,7 @@ html body #hud#hud#hud#hud#hud#hud#hud .news .slide img{position:absolute!import
 /* 10/12/2026 noite (blueprint): o Hoje da Leda mostra só as notícias do dia; sem o card de Tecnologia. */
 html body #hud#hud#hud#hud#hud#hud#hud#hud#hud #newsTec{display:none!important}
 </style>
-<link rel="stylesheet" href="../app-assets/cards-1112.css?v=20261213-bandeja"><link rel="stylesheet" href="../app-assets/hoje-1112.css?v=20261213-rosto"><script src="../app-assets/hoje-1112.js?v=20261212-claude2" defer></script><script src="../app-assets/cards-1112.js?v=20261213-pares-claude" defer></script><link rel="stylesheet" href="../app-assets/casa-max.css?v=20261213-abas"><script src="../app-assets/casa-max.js?v=20261213-abas" defer></script>
+<link rel="stylesheet" href="../app-assets/cards-1112.css?v=20261213-bandeja"><link rel="stylesheet" href="../app-assets/hoje-1112.css?v=20261213-rosto"><script src="../app-assets/hoje-1112.js?v=20261212-claude2" defer></script><script src="../app-assets/cards-1112.js?v=20261213-pares-claude" defer></script><link rel="stylesheet" href="../app-assets/casa-max.css?v=20261213-abas"><script src="../app-assets/casa-max.js?v=20261213-abas" defer></script><link rel="stylesheet" href="../app-assets/duo-1312.css?v=20261213a"><script src="../app-assets/duo-1312.js?v=20261213a" defer></script>
 <style id="vinci-smart-glass-v2">
 html body #hud#hud#hud#hud#hud#hud#hud#hud[data-tab="rooms"] #matrix {
   gap: 4px !important;
