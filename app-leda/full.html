@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../app-assets/duo-bordas.css?v=20261213-duo16"><script defer src="../app-assets/duo-bordas.js?v=20261213-duo14"></script>
 <style id="abPre">html:root,html:root body{background:#c98a4b!important}body{visibility:hidden}</style>
 <script>/* 05/12/2026: o update não desloga — sessão antiga da Leda vira a sessão desta página */(function(){try{if(!localStorage.getItem('felyx.sessao')&&!localStorage.getItem('felyx_sessao')){var reg=null;try{reg=JSON.parse(localStorage.getItem('leda.sessao')||'null');}catch(e){}if(!reg||!reg.token){var t=localStorage.getItem('leda_sessao');reg=t?{token:t}:null;}if(localStorage.getItem('leda.signed-out'))reg=null;if(reg&&reg.token){localStorage.setItem('felyx.sessao',JSON.stringify(reg));localStorage.setItem('felyx_sessao',reg.token);}}}catch(e){}})();window.vinciLimparSessaoAntiga=function(){try{localStorage.removeItem('leda.sessao');localStorage.removeItem('leda_sessao');localStorage.setItem('leda.signed-out','1');}catch(e){}};</script>
-<meta name="vinci-build" content="ar-1803i">
+<meta name="vinci-build" content="20261214-painel1">
 <meta charset="utf-8"><script id="limpeza-1803-20261204">
 /* 04/12/2026 21h12 (Leandro): "Apaga dispositivos e cenas e controles da conta 1803 em Leo e Felyx."
    Uma vez por aparelho, só na conta de celular final 1803: apaga os controles (cards), ambientes, botões de controle
@@ -903,7 +903,7 @@ html body #hud>.appTabs button[data-tab-target="casa4d"]{--ic:url("data:image/sv
 <script src="iris-sons.js"></script>
 <script src="iris.js"></script>
 <script src="esqueci-senha.js"></script>
-<script src="../vinci/pre-vps/onboarding-ui.js?v=20261214-casa2"></script><script src="../vinci/pre-vps/liveavatar-contract.js"></script><script src="../vinci/pre-vps/house-display-adapter.js"></script><script src="duo-house-v2.js?v=20261213-max5"></script><script src="cenas-casas.js?v=ar-1803e"></script><script src="conta-produto.js?v=ar-1803e"></script><script src="controle-ar.js?v=ar-1803i"></script><script src="casa-servidor.js?v=20261214-link1"></script><script src="duo-google-house.js?v=leda-rapido-20261209b"></script><script src="google-house-ui.js?v=20261214-link1"></script><script src="google-extra.js?v=20261210a"></script><script src="house-import.js?v=google-amazon-20261204d"></script><script src="house-import-ui.js?v=sem-print-20261209"></script><script src="duo-house-voice.js?v=20261127-v1"></script><script src="../vinci/pre-vps/onboarding-contexto.js"></script><script src="../vinci/pre-vps/contexto-adapter.js"></script>
+<script src="../vinci/pre-vps/onboarding-ui.js?v=20261214-casa2"></script><script src="../vinci/pre-vps/liveavatar-contract.js"></script><script src="../vinci/pre-vps/house-display-adapter.js"></script><script src="duo-house-v2.js?v=20261213-max5"></script><script src="cenas-casas.js?v=ar-1803e"></script><script src="conta-produto.js?v=20261214-painel1"></script><script src="controle-ar.js?v=ar-1803i"></script><script src="casa-servidor.js?v=20261214-link1"></script><script src="duo-google-house.js?v=leda-rapido-20261209b"></script><script src="google-house-ui.js?v=20261214-painel1"></script><script src="google-extra.js?v=20261210a"></script><script src="house-import.js?v=google-amazon-20261204d"></script><script src="house-import-ui.js?v=sem-print-20261209"></script><script src="duo-house-voice.js?v=20261127-v1"></script><script src="../vinci/pre-vps/onboarding-contexto.js"></script><script src="../vinci/pre-vps/contexto-adapter.js"></script>
 <script>
 /* =====================================================================
    Felyx — interface HUD oficial (15/10/2026)
@@ -1703,7 +1703,8 @@ gridEl.addEventListener('click', (e)=>{
    servidor, a página relê cards, favoritos, cômodos e preferências e redesenha. */
 window.VinciContaConfig?.aoAplicar(()=>{
   try{VinciHouseV2.reload?.();}catch(e){}
-  tiles=loadTiles();
+  const estado=new Map(tiles.map((t,i)=>[VinciHouseV2.key(t),tileOn[i]]));
+  tiles=loadTiles();tileOn={};tiles.forEach((t,i)=>{if(estado.get(VinciHouseV2.key(t)))tileOn[i]=1;});saveOn();
   try{const j=JSON.parse(localStorage.getItem(SALAS_KEY)||'null');if(j)salas={renomes:j.renomes||{},extras:j.extras||[],ocultas:j.ocultas||[],pavimentos:j.pavimentos||[],pavDe:j.pavDe||{}};}catch(e){}
   renderMatrix();
 });
@@ -2485,6 +2486,7 @@ document.addEventListener('DOMContentLoaded', () => {
         incoming.push(...data.dispositivos.filter(d=>d&&d.id&&d.nome&&d.liga_desliga===true).map(d=>({n:d.nome,f:'ligar '+d.nome,f2:'desligar '+d.nome,s:d.ambiente||'Sem ambiente',fav:true,houseKind:controleDispositivo(d)?'control':'device',googleDeviceId:String(d.id),rcDispositivo:controleDispositivo(d),googleTipo:(d.tipo==='ar'||(d.tipo!=='outlet'&&/^(ar|ac)\b|ar[- ]condicionado/i.test(String(d.nome).trim())))?'ar':'',rc:'nao'})));
       }
       incoming.push(...(data.cenas||[]).filter(c=>c&&c.id&&c.nome&&(c.txt===true||(account.operations.includes('executarCena')&&c.executavel===true))).map(c=>({n:c.nome,f:'ativar a cena '+c.nome,f2:'',s:'Sem ambiente',fav:true,houseKind:'scene',googleSceneId:String(c.id),googleExecutable:c.executavel===true,rc:''})));
+      window.VinciContaConfig?.catalogo?.(incoming);
       const key=t=>t.googleDeviceId?'device:'+t.googleDeviceId:t.googleSceneId?'scene:'+t.googleSceneId:'';
       const present=new Set(incoming.map(key));
       tiles=VinciHouseV2.importTiles(incoming,reset?[]:tiles.filter(t=>present.has(key(t)))).filter(t=>present.has(key(t)));
@@ -3110,7 +3112,7 @@ VinciHouseV2.bind({getTiles:()=>tiles,setTiles:v=>{tiles=v},getRoom:()=>roomActi
 
 
 <link rel="stylesheet" href="layout-20261127.css?v=card-inset-20261127b">
-<script src="layout-20261127.js?v=2" defer></script><script src="../vinci/pre-vps/ia-padrao.js" data-ia="leda"></script><script src="../vinci/pre-vps/paineis-google.js"></script><link rel="stylesheet" href="../app-assets/abas-layout.css?v=20261127-tabs1">
+<script src="layout-20261127.js?v=2" defer></script><script src="../vinci/pre-vps/ia-padrao.js?v=20261214-painel1" data-ia="leda"></script><script src="../vinci/pre-vps/paineis-google.js"></script><link rel="stylesheet" href="../app-assets/abas-layout.css?v=20261127-tabs1">
 <link rel="stylesheet" href="duo-layout-v2.css?v=foto-conta-20261203"><link rel="stylesheet" href="duo-avatar-v2.css?v=20261127-ombros-paisagem"><script src="duo-layout-v2.js?v=20261213-duo16" defer></script>
 <script src="../app-assets/house-editor.js?v=20261213-duo16"></script>
 <script>
