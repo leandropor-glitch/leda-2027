@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR" data-google-house="unlinked">
 <head>
-<link rel="stylesheet" href="../app-assets/duo-bordas.css?v=20261213-duo14"><script defer src="../app-assets/duo-bordas.js?v=20261213-duo14"></script>
+<link rel="stylesheet" href="../app-assets/duo-bordas.css?v=20261213-duo16"><script defer src="../app-assets/duo-bordas.js?v=20261213-duo14"></script>
 <style id="abPre">html:root,html:root body{background:#c98a4b!important}body{visibility:hidden}</style>
 <script>/* 05/12/2026: o update não desloga — sessão antiga da Leda vira a sessão desta página */(function(){try{if(!localStorage.getItem('felyx.sessao')&&!localStorage.getItem('felyx_sessao')){var reg=null;try{reg=JSON.parse(localStorage.getItem('leda.sessao')||'null');}catch(e){}if(!reg||!reg.token){var t=localStorage.getItem('leda_sessao');reg=t?{token:t}:null;}if(localStorage.getItem('leda.signed-out'))reg=null;if(reg&&reg.token){localStorage.setItem('felyx.sessao',JSON.stringify(reg));localStorage.setItem('felyx_sessao',reg.token);}}}catch(e){}})();window.vinciLimparSessaoAntiga=function(){try{localStorage.removeItem('leda.sessao');localStorage.removeItem('leda_sessao');localStorage.setItem('leda.signed-out','1');}catch(e){}};</script>
 <meta name="vinci-build" content="ar-1803i">
@@ -771,7 +771,7 @@ html body #hud .face img{-webkit-mask-image:none!important;mask-image:none!impor
 </style>
 <script src="../app/rosto-simli-adaptador.js?v=20261209d"></script>
 <script src="simli-encaixe.js?v=20261213-mm" defer></script>
-<link rel="stylesheet" href="tema-2027.css?v=20261213-traco"><script src="tema-2027.js?v=20261213-duo14"></script><style id="abas-2027">
+<link rel="stylesheet" href="tema-2027.css?v=20261213-traco"><script src="tema-2027.js?v=20261213-duo16"></script><style id="abas-2027">
 html body #hud>.appTabs{grid-template-columns:repeat(5,minmax(0,1fr))!important}
 html body #hud>.appTabs button{min-width:0;padding-inline:2px;white-space:nowrap}
 @media(max-width:380px){
@@ -903,7 +903,7 @@ html body #hud>.appTabs button[data-tab-target="casa4d"]{--ic:url("data:image/sv
 <script src="iris-sons.js"></script>
 <script src="iris.js"></script>
 <script src="esqueci-senha.js"></script>
-<script src="../vinci/pre-vps/onboarding-ui.js?v=casa-20261205c"></script><script src="../vinci/pre-vps/liveavatar-contract.js"></script><script src="../vinci/pre-vps/house-display-adapter.js"></script><script src="duo-house-v2.js?v=20261213-max5"></script><script src="cenas-casas.js?v=ar-1803e"></script><script src="conta-produto.js?v=ar-1803e"></script><script src="controle-ar.js?v=ar-1803i"></script><script src="casa-servidor.js?v=leda-google-20261209"></script><script src="duo-google-house.js?v=leda-rapido-20261209b"></script><script src="google-house-ui.js?v=leda-google-20261209"></script><script src="google-extra.js?v=20261210a"></script><script src="house-import.js?v=google-amazon-20261204d"></script><script src="house-import-ui.js?v=sem-print-20261209"></script><script src="duo-house-voice.js?v=20261127-v1"></script><script src="../vinci/pre-vps/onboarding-contexto.js"></script><script src="../vinci/pre-vps/contexto-adapter.js"></script>
+<script src="../vinci/pre-vps/onboarding-ui.js?v=casa-20261205c"></script><script src="../vinci/pre-vps/liveavatar-contract.js"></script><script src="../vinci/pre-vps/house-display-adapter.js"></script><script src="duo-house-v2.js?v=20261213-max5"></script><script src="cenas-casas.js?v=ar-1803e"></script><script src="conta-produto.js?v=ar-1803e"></script><script src="controle-ar.js?v=ar-1803i"></script><script src="casa-servidor.js?v=leda-google-20261209"></script><script src="duo-google-house.js?v=leda-rapido-20261209b"></script><script src="google-house-ui.js?v=20261213-duo16"></script><script src="google-extra.js?v=20261210a"></script><script src="house-import.js?v=google-amazon-20261204d"></script><script src="house-import-ui.js?v=sem-print-20261209"></script><script src="duo-house-voice.js?v=20261127-v1"></script><script src="../vinci/pre-vps/onboarding-contexto.js"></script><script src="../vinci/pre-vps/contexto-adapter.js"></script>
 <script>
 /* =====================================================================
    Felyx — interface HUD oficial (15/10/2026)
@@ -1711,7 +1711,7 @@ window.VinciContaConfig?.aoAplicar(()=>{
 let pressTimer = null;
 gridEl.addEventListener('pointerdown', (e)=>{ const b = e.target.closest('.tile'); if(!b || b.dataset.add === '1') return; clearTimeout(pressTimer); pressTimer = setTimeout(()=>{ pressTimer = null; openEditor(Number(b.dataset.i), true); }, 650); });
 ['pointerup','pointercancel','pointerleave'].forEach(ev=>gridEl.addEventListener(ev, ()=>{ clearTimeout(pressTimer); }));
-function setEdit(on){ if(on&&window.VinciGoogleHouseAllowed?.()!==true)return; editMode = on; matrixEl.dataset.edit = on ? '1' : '0'; editBtn.dataset.on = on ? '1' : '0'; editBtn.textContent = on ? 'Concluir' : 'Editar'; if(!on){ closeEditor(); fecharSala(); } renderMatrix(); }
+function setEdit(on){ if(on&&window.VinciGoogleHouseAllowed?.()!==true)return; editMode = on; matrixEl.dataset.edit = on ? '1' : '0'; editBtn.dataset.on = on ? '1' : '0'; editBtn.textContent = on ? 'Concluir' : 'edit'; if(!on){ closeEditor(); fecharSala(); } renderMatrix(); }
 editBtn.addEventListener('click', ()=>setEdit(!editMode));
 document.getElementById('rmSave').addEventListener('click', salvarSala);
 document.getElementById('rmDel').addEventListener('click', excluirSala);
@@ -3111,8 +3111,8 @@ VinciHouseV2.bind({getTiles:()=>tiles,setTiles:v=>{tiles=v},getRoom:()=>roomActi
 
 <link rel="stylesheet" href="layout-20261127.css?v=card-inset-20261127b">
 <script src="layout-20261127.js?v=2" defer></script><script src="../vinci/pre-vps/ia-padrao.js" data-ia="leda"></script><script src="../vinci/pre-vps/paineis-google.js"></script><link rel="stylesheet" href="../app-assets/abas-layout.css?v=20261127-tabs1">
-<link rel="stylesheet" href="duo-layout-v2.css?v=foto-conta-20261203"><link rel="stylesheet" href="duo-avatar-v2.css?v=20261127-ombros-paisagem"><script src="duo-layout-v2.js?v=20261213-max5" defer></script>
-<script src="../app-assets/house-editor.js?v=20261212-cards"></script>
+<link rel="stylesheet" href="duo-layout-v2.css?v=foto-conta-20261203"><link rel="stylesheet" href="duo-avatar-v2.css?v=20261127-ombros-paisagem"><script src="duo-layout-v2.js?v=20261213-duo16" defer></script>
+<script src="../app-assets/house-editor.js?v=20261213-duo16"></script>
 <script>
 VinciHouseEditor.bind({getTiles:()=>tiles,getRooms:()=>listaSalas(),getSalas:()=>salas,
  getEdit:()=>editMode,setEdit:on=>setEdit(on),getEditing:()=>editing,
