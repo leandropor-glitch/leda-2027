@@ -43,7 +43,9 @@ function dispositivos(){
  return (dados.aparelhos||[]).filter(a=>a&&a.id&&a.nome).map(a=>{
   const acoes=Array.isArray(a.acoes)?a.acoes:[];
   const d={id:String(a.id),nome:String(a.nome),tipo:AR.test(String(a.nome).trim())?'outlet':String(a.tipo||'').toLowerCase(),ambiente:'',liga_desliga:acoes.includes('PowerController')&&!/CAMERA|LOCK/i.test(String(a.tipo||''))};
-  if(typeof a.ligado==='boolean')d.ligado=a.ligado;return d;
+  if(typeof a.ligado==='boolean')d.ligado=a.ligado;
+  if(Number.isFinite(a.brilho))d.brilho=a.brilho;
+  d.acoes=acoes;return d;
  });
 }
 function cenas(){return (dados.cenas||[]).filter(c=>c&&c.id&&c.nome).map(c=>({id:String(c.id),nome:String(c.nome),executavel:true}));}
