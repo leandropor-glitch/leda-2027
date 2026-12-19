@@ -1,0 +1,257 @@
+html {
+  color-scheme: dark;
+  --leda51-bg: #17100b;
+  --leda51-ink: #f3e9dd;
+  --leda51-muted: #b9a796;
+  --leda51-panel: #261b13;
+  --leda51-line: #483629;
+  --leda51-active: #4d2918;
+  --leda51-accent: #ff7a1a;
+  --leda51-scene: #e8c9a0;
+  --leda51-columns: 2;
+}
+@media (min-width: 640px) {
+  html { --leda51-columns: 4; }
+}
+html.vinci-duo-open, html[data-vinci-postura="aberto"] { --leda51-columns: 4; }
+
+html body {
+  background: var(--leda51-bg) !important;
+  color: var(--leda51-ink);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-weight: 400;
+  overflow-x: clip;
+}
+html body #hud {
+  background: var(--leda51-bg) !important;
+  color: var(--leda51-ink) !important;
+  --accent: var(--leda51-accent);
+  --accent-rgb: 255, 122, 26;
+}
+html body #hud .top {
+  color: var(--leda51-ink);
+  border-color: var(--leda51-line);
+  background: var(--leda51-bg);
+}
+html body #hud#hud#hud#hud[data-tab="rooms"] .stage,
+html body #hud#hud#hud#hud[data-tab="dashboard"] .stage {
+  background: var(--leda51-bg) !important;
+}
+html body #hud#hud#hud#hud#hud#hud#hud#hud .appTabs {
+  background: #24180f !important;
+  border-color: var(--leda51-line) !important;
+  box-shadow: none !important;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+html body #hud#hud#hud#hud .appTabs button {
+  font-size: clamp(.65rem, 2vw, .9rem) !important;
+  font-weight: 400 !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+  white-space: nowrap;
+}
+html body #hud#hud#hud#hud .appTabs button svg { display: none !important; }
+html body #hud .appTabs button[aria-selected="true"] {
+  color: var(--leda51-accent) !important;
+}
+html body #hud#hud#hud#hud#hud#hud#hud#hud #grid {
+  grid-template-columns: repeat(var(--leda51-columns), minmax(0, 1fr)) !important;
+  gap: clamp(7px, 1.4vw, 14px) !important;
+}
+html body #hud#hud#hud#hud#hud#hud#hud#hud #grid > .tile {
+  min-width: 0 !important;
+  width: 100% !important;
+  min-height: 0 !important;
+  height: auto !important;
+  aspect-ratio: 1;
+  padding: 12% 10% !important;
+  background: var(--leda51-panel) !important;
+  color: var(--leda51-ink) !important;
+  border: 1px solid var(--leda51-line) !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+  filter: none !important;
+  text-shadow: none !important;
+}
+html body #hud#hud#hud#hud#hud#hud#hud#hud #grid > .tile:is([data-on="1"], [aria-pressed="true"]) {
+  background: var(--leda51-active) !important;
+  border-color: #915534 !important;
+}
+html body #hud#hud#hud#hud#hud#hud#hud#hud #grid > .tile[data-scene="1"] {
+  background: var(--leda51-scene) !important;
+  color: #25170e !important;
+  border-color: #d6a873 !important;
+}
+html body #hud#hud#hud#hud#hud#hud#hud#hud #grid > .tile > :is(.cd-ico, .cd-star, .cd-mais) {
+  color: inherit !important;
+  filter: none !important;
+}
+html body #hud#hud#hud#hud#hud#hud#hud#hud #grid > .tile > .cd-nome {
+  color: inherit !important;
+  font-size: clamp(.68rem, 2.25vw, .96rem) !important;
+  font-weight: 500 !important;
+  hyphens: none !important;
+  overflow-wrap: normal !important;
+  text-shadow: none !important;
+}
+html body #hud[data-leda51-view="cenas"] :is(#roomBar, #pavBar, #casaMaxBtn, #editBtn, #cdQtd) {
+  display: none !important;
+}
+html body #hud[data-leda51-view="cenas"] .ph .lbSala {
+  font-size: 0 !important;
+}
+html body #hud[data-leda51-view="cenas"] .ph .lbSala::after {
+  content: 'Cenas';
+  color: var(--leda51-ink);
+  font-size: 1rem;
+}
+html body #hud#hud#hud[data-tab="home"] .face .ledaBusto {
+  animation: none !important;
+  filter: none !important;
+}
+html body #hud[data-tab="home"] :is(#avatarVideo, #rings, #cv) {
+  display: none !important;
+}
+.leda51-fala {
+  display: none;
+  position: absolute;
+  z-index: 6;
+  bottom: 13%;
+  left: calc(50% + min(21vw, 96px));
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--leda51-bg);
+  border-radius: 50%;
+  background: var(--leda51-accent);
+  pointer-events: none;
+}
+#hud[data-tab="home"][data-state="speaking"] .leda51-fala {
+  display: block;
+  animation: leda51-pulso .95s ease-in-out infinite alternate;
+}
+@keyframes leda51-pulso {
+  from { opacity: .45; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #hud[data-state="speaking"] .leda51-fala { animation: none; }
+}
+html body #hud #catBar { display: none !important; }
+html body #hud .orbWrap { box-shadow: none !important; }
+html body #hud[data-tab="home"] .face .ledaBusto { animation: none !important; }
+
+html body #hud#hud#hud#hud#hud#hud#hud#hud #grid > .tile[data-leda52-kind="tv"] {
+  grid-column: span 2;
+  aspect-ratio: 2 / 1;
+}
+.leda52-tv {
+  position: absolute;
+  left: 9%;
+  right: 9%;
+  bottom: 8%;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+}
+.leda52-tv button {
+  min-height: 30px;
+  min-width: 0;
+  padding: 3px 0;
+  border: 1px solid var(--leda51-line);
+  border-radius: 7px;
+  background: var(--leda51-panel);
+  color: var(--leda51-ink);
+  font: 500 clamp(9px, 1.8vw, 13px) Inter, system-ui, sans-serif;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.leda52-tv button:disabled { color: var(--leda51-muted); opacity: .65; }
+html body #hud#hud#hud#hud#hud#hud#hud#hud #grid > .tile[data-leda52-kind="tv"] > .cd-nome {
+  bottom: max(46px, 29%) !important;
+}
+html body #hud #matrix #cdQtd { display: none !important; }
+
+.leda52-painel {
+  width: min(460px, calc(100% - 28px));
+  max-height: 88dvh;
+  overflow: auto;
+  margin: auto;
+  padding: 20px;
+  border: 1px solid var(--leda51-line);
+  border-radius: 18px;
+  color: var(--leda51-ink);
+  background: var(--leda51-bg);
+}
+.leda52-painel::backdrop { background: #100a07bd; }
+.leda52-painel h2 { font-size: 1.3rem; margin: 0 0 14px; }
+.leda52-painel button {
+  min-height: 44px;
+  padding-inline: 12px;
+  color: var(--leda51-ink);
+  background: var(--leda51-panel);
+  border: 1px solid var(--leda51-line);
+  border-radius: 8px;
+}
+.leda52-painel-acoes { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 12px; }
+.leda52-arte {
+  position: relative;
+  height: clamp(110px, 28vw, 180px);
+  border: 8px solid #513829;
+  border-radius: 8px;
+  background: linear-gradient(90deg, transparent 49%, #765840 49% 51%, transparent 51%),
+    linear-gradient(0deg, #6b4d37 20%, #cba484 21% 100%);
+  overflow: hidden;
+}
+.leda52-arte[data-tipo="cortina"]::before,
+.leda52-arte[data-tipo="cortina"]::after {
+  content: '';
+  position: absolute;
+  inset: 3px auto 0 0;
+  width: 37%;
+  border-top: 6px solid #b89d7b;
+  background: repeating-linear-gradient(90deg, #65422c 0, #b78862 9px, #6e4c36 19px);
+  border-bottom-right-radius: 22%;
+}
+.leda52-arte[data-tipo="cortina"]::after {
+  inset-inline: auto 0;
+  border-radius: 0 0 0 22%;
+}
+.leda52-arte[data-tipo="persiana"]::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 32%;
+  border-top: 8px solid #725741;
+  background: repeating-linear-gradient(0deg, #634631 0, #634631 2px, #c1a184 2px, #896344 12px);
+}
+.leda52-arte[data-tipo="rgb"] {
+  width: 130px;
+  height: 130px;
+  margin-inline: auto;
+  border-radius: 50%;
+  border-width: 1px;
+  background: radial-gradient(circle, #f3e9dd, transparent 70%),
+    conic-gradient(#db584c,#d7ac4c,#72ad57,#579cbc,#6c63bb,#db584c);
+}
+html[data-produto2027="leda"] body #hud#hud#hud#hud#hud#hud#hud#hud#hud#hud #grid > .tile {
+  background: var(--leda51-panel) !important;
+  border-color: var(--leda51-line) !important;
+  box-shadow: none !important;
+}
+html[data-produto2027="leda"] body #hud#hud#hud#hud#hud#hud#hud#hud#hud#hud #grid > .tile[data-on="1"] {
+  background: var(--leda51-active) !important;
+  border-color: #915534 !important;
+}
+html[data-produto2027="leda"] body #hud#hud#hud#hud#hud#hud#hud#hud#hud#hud #grid > .tile[data-scene="1"] {
+  background: var(--leda51-scene) !important;
+  border-color: #d6a873 !important;
+  color: #25170e !important;
+}
+html[data-produto2027="leda"] body #hud#hud#hud#hud#hud#hud#hud#hud#hud#hud .appTabs > button::before {
+  display: none !important;
+  content: none !important;
+}
+html[data-produto2027="leda"] body #hud#hud#hud#hud#hud#hud#hud#hud#hud#hud #grid > .tile[data-leda52-kind="tv"] {
+  grid-column: span 2 !important;
+  aspect-ratio: 2 / 1 !important;
+}
+.leda52-tv button { white-space: nowrap; }
