@@ -1,0 +1,141 @@
+html {
+  color-scheme: dark;
+  --leda51-bg: #17100b;
+  --leda51-ink: #f3e9dd;
+  --leda51-muted: #b9a796;
+  --leda51-panel: #261b13;
+  --leda51-line: #483629;
+  --leda51-active: #4d2918;
+  --leda51-accent: #ff7a1a;
+  --leda51-scene: #e8c9a0;
+  --leda51-columns: 2;
+}
+@media (min-width: 640px) {
+  html { --leda51-columns: 4; }
+}
+html.vinci-duo-open, html[data-vinci-postura="aberto"] { --leda51-columns: 4; }
+
+html body {
+  background: var(--leda51-bg) !important;
+  color: var(--leda51-ink);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-weight: 400;
+  overflow-x: clip;
+}
+html body #hud {
+  background: var(--leda51-bg) !important;
+  color: var(--leda51-ink) !important;
+  --accent: var(--leda51-accent);
+  --accent-rgb: 255, 122, 26;
+}
+html body #hud .top {
+  color: var(--leda51-ink);
+  border-color: var(--leda51-line);
+  background: var(--leda51-bg);
+}
+html body #hud#hud#hud#hud[data-tab="rooms"] .stage,
+html body #hud#hud#hud#hud[data-tab="dashboard"] .stage {
+  background: var(--leda51-bg) !important;
+}
+html body #hud#hud#hud#hud#hud#hud#hud#hud .appTabs {
+  background: #24180f !important;
+  border-color: var(--leda51-line) !important;
+  box-shadow: none !important;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+html body #hud#hud#hud#hud .appTabs button {
+  font-size: clamp(.65rem, 2vw, .9rem) !important;
+  font-weight: 400 !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+  white-space: nowrap;
+}
+html body #hud#hud#hud#hud .appTabs button svg { display: none !important; }
+html body #hud .appTabs button[aria-selected="true"] {
+  color: var(--leda51-accent) !important;
+}
+html body #hud#hud#hud#hud#hud#hud#hud#hud #grid {
+  grid-template-columns: repeat(var(--leda51-columns), minmax(0, 1fr)) !important;
+  gap: clamp(7px, 1.4vw, 14px) !important;
+}
+html body #hud#hud#hud#hud#hud#hud#hud#hud #grid > .tile {
+  min-width: 0 !important;
+  width: 100% !important;
+  min-height: 0 !important;
+  height: auto !important;
+  aspect-ratio: 1;
+  padding: 12% 10% !important;
+  background: var(--leda51-panel) !important;
+  color: var(--leda51-ink) !important;
+  border: 1px solid var(--leda51-line) !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+  filter: none !important;
+  text-shadow: none !important;
+}
+html body #hud#hud#hud#hud#hud#hud#hud#hud #grid > .tile:is([data-on="1"], [aria-pressed="true"]) {
+  background: var(--leda51-active) !important;
+  border-color: #915534 !important;
+}
+html body #hud#hud#hud#hud#hud#hud#hud#hud #grid > .tile[data-scene="1"] {
+  background: var(--leda51-scene) !important;
+  color: #25170e !important;
+  border-color: #d6a873 !important;
+}
+html body #hud#hud#hud#hud#hud#hud#hud#hud #grid > .tile > :is(.cd-ico, .cd-star, .cd-mais) {
+  color: inherit !important;
+  filter: none !important;
+}
+html body #hud#hud#hud#hud#hud#hud#hud#hud #grid > .tile > .cd-nome {
+  color: inherit !important;
+  font-size: clamp(.68rem, 2.25vw, .96rem) !important;
+  font-weight: 500 !important;
+  hyphens: none !important;
+  overflow-wrap: normal !important;
+  text-shadow: none !important;
+}
+html body #hud[data-leda51-view="cenas"] :is(#roomBar, #pavBar, #casaMaxBtn, #editBtn, #cdQtd) {
+  display: none !important;
+}
+html body #hud[data-leda51-view="cenas"] .ph .lbSala {
+  font-size: 0 !important;
+}
+html body #hud[data-leda51-view="cenas"] .ph .lbSala::after {
+  content: 'Cenas';
+  color: var(--leda51-ink);
+  font-size: 1rem;
+}
+html body #hud#hud#hud[data-tab="home"] .face .ledaBusto {
+  animation: none !important;
+  filter: none !important;
+}
+html body #hud[data-tab="home"] :is(#avatarVideo, #rings, #cv) {
+  display: none !important;
+}
+.leda51-fala {
+  display: none;
+  position: absolute;
+  z-index: 6;
+  bottom: 13%;
+  left: calc(50% + min(21vw, 96px));
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--leda51-bg);
+  border-radius: 50%;
+  background: var(--leda51-accent);
+  pointer-events: none;
+}
+#hud[data-tab="home"][data-state="speaking"] .leda51-fala {
+  display: block;
+  animation: leda51-pulso .95s ease-in-out infinite alternate;
+}
+@keyframes leda51-pulso {
+  from { opacity: .45; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #hud[data-state="speaking"] .leda51-fala { animation: none; }
+}
+html body #hud #catBar { display: none !important; }
+html body #hud .orbWrap { box-shadow: none !important; }
+html body #hud[data-tab="home"] .face .ledaBusto { animation: none !important; }
