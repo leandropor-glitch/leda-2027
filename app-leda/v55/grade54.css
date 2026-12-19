@@ -1,0 +1,70 @@
+/* As medidas dependem do aparelho. A grade troca apenas a quantidade de colunas. */
+html {
+  --leda54-tecla: 154px;
+  --leda54-espaco: 12px;
+  --leda54-painel: 284px;
+  --leda54-altura-painel: 236px;
+  --leda54-texto: 14px;
+}
+html[data-leda54-tela="telefone"] {
+  --leda54-tecla: 132px;
+  --leda54-espaco: 9px;
+  --leda54-painel: 246px;
+  --leda54-altura-painel: 220px;
+  --leda54-texto: 13px;
+}
+html[data-leda54-tela="ampla"] {
+  --leda54-tecla: 166px;
+  --leda54-painel: 300px;
+  --leda54-altura-painel: 246px;
+}
+
+@layer leda54Fixed {
+  #hud #grid {
+    grid-template-columns: repeat(var(--leda54-colunas, 1), var(--leda54-tecla)) !important;
+    grid-auto-rows: var(--leda54-tecla) !important;
+    gap: var(--leda54-espaco) !important;
+    justify-content: safe center !important;
+    align-content: start !important;
+  }
+  #hud #grid > .tile {
+    box-sizing: border-box !important;
+    inline-size: 100% !important;
+    block-size: var(--leda54-tecla) !important;
+    min-inline-size: 0 !important;
+    min-block-size: 0 !important;
+    aspect-ratio: auto !important;
+    grid-column: span 1 !important;
+    grid-row: span 1 !important;
+    padding: 10px !important;
+  }
+  #hud #grid > .tile[data-leda52-kind="tv"] { grid-column: span 2 !important; }
+  #hud #grid[data-leda54-estreita="true"] > .tile[data-leda52-kind="tv"] {
+    grid-column: span 1 !important;
+  }
+  #hud #grid > .tile .cd-nome { font-size: var(--leda54-texto) !important; }
+  #hud #grid > .tile:is([data-leda52-kind="ar"],[data-leda52-kind="dimmer"]) .cd-nome {
+    inset-block-end: 39px !important;
+  }
+  #hud #grid > .tile .leda53-leitura { inset-inline: 10px !important; }
+  #hud #grid[data-leda54-estreita="true"] .leda52-tv {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 3px !important;
+  }
+  #hud #grid[data-leda54-estreita="true"] .leda52-tv button { font-size: 11px !important; }
+
+  #leda53-comodos:not(:empty), #leda54-hoje-cards {
+    display: grid;
+    grid-template: none / repeat(auto-fit, var(--leda54-painel)) !important;
+    align-content: start !important;
+    justify-content: safe center !important;
+    gap: var(--leda54-espaco) !important;
+  }
+  #leda53-comodos > button { block-size: 80px !important; }
+  #leda54-hoje-cards > .panel {
+    grid-area: auto !important;
+    block-size: var(--leda54-altura-painel) !important;
+    overflow: auto !important;
+  }
+  #leda54-hoje #hoClima { gap: 8px !important; align-content: start !important; }
+}

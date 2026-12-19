@@ -1,0 +1,53 @@
+#leda54-hoje[hidden] { display: none; }
+html body #hud#hud#hud#hud[data-tab="hoje"] > .stage { display: none !important; }
+#leda54-hoje {
+  box-sizing: border-box;
+  position: absolute;
+  z-index: 3;
+  inset: env(safe-area-inset-top, 0px) 0 var(--leda53-nav);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  align-content: start;
+  gap: clamp(16px, 3vh, 36px);
+  padding: clamp(18px, 5vw, 72px);
+  overflow: auto;
+}
+#leda54-hoje > header { display: grid; gap: 5px; }
+#leda54-hoje h1 { font-size: clamp(30px, 5.5vw, 56px); margin: 0; line-height: 1.06; }
+#leda54-hoje time { color: var(--leda51-muted); font-size: clamp(14px, 1.6vw, 19px); }
+#leda54-hoje-cards {
+  display: grid;
+  grid-template: minmax(min-content, 1fr) minmax(min-content, 1fr) / repeat(2, minmax(0, 1fr));
+  grid-template-areas: "favoritos clima" "mercado clima";
+  gap: clamp(12px, 2vw, 26px);
+}
+html body #hud #leda54-hoje-cards > .panel {
+  display: flex !important;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  border: 1px solid var(--leda51-line);
+  border-radius: 20px;
+  padding: clamp(12px, 2vw, 24px);
+  background: var(--leda51-panel);
+}
+#leda54-hoje .leda53-hoje-favoritos { grid-area: favoritos; }
+#leda54-hoje #market { grid-area: mercado; }
+#leda54-hoje #climaP { grid-area: clima; }
+#leda54-hoje-cards :is(h2,.ph .k) { font-size: clamp(14px, 1.7vw, 22px); }
+#leda54-hoje .market .rows { flex: 1; justify-content: space-evenly; }
+#leda54-hoje #climaP:has(#hoClima .a) .climaBox { display: none; }
+#leda54-hoje #hoClima { display: grid; gap: 18px; align-content: space-evenly; flex: 1; }
+#leda54-hoje #hoClima .a b { font-size: clamp(34px, 6vw, 68px); }
+#leda54-hoje .leda53-hoje-favoritos :is(ul,p) { margin-block: auto; }
+@media (min-width: 650px) and (orientation: portrait) {
+  #leda54-hoje-cards { grid-template-areas: "favoritos mercado" "clima clima"; }
+}
+@media (max-width: 649px) {
+  #leda54-hoje { grid-template-rows: auto auto; }
+  #leda54-hoje-cards {
+    grid-template: none / minmax(0, 1fr);
+    grid-template-areas: "favoritos" "clima" "mercado";
+  }
+}
