@@ -54,16 +54,6 @@ html[data-produto2027="leda"] body #hud#hud#hud#hud#hud#hud#hud#hud#hud#hud #gri
 }
 #hud #grid > .tile[data-leda52-kind="tv"] > :is(.rcIco,.rc-icon,.ctlTag) { display: none !important; }
 .leda52-tv button { font-size: 13px !important; text-overflow: clip; }
-.leda53-room {
-  position: absolute;
-  inset: 10px 66px auto 42px;
-  color: var(--leda51-muted);
-  font-size: 10px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  text-align: left;
-}
 .leda53-result:not(:empty) {
   position: absolute;
   inset: auto 5px 5px;

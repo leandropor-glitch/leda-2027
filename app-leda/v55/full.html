@@ -1594,7 +1594,6 @@ function renderMatrix(){
     naSala ? 0 : Number(Boolean(tiles[b].fav)) - Number(Boolean(tiles[a].fav))
   );
   gridEl.innerHTML = ordem.filter(i=>(soCenas ? isSceneTile(tiles[i]) : naSala||editMode||tiles[i].fav)&&!coTile(tiles[i])).map((i)=>{const t=tiles[i],cena=isSceneTile(t),room=roomForTile(t),fora=soCenas ? (!t.n||!!t.houseRemoved) : (naSala&&document.documentElement.hasAttribute('data-casa-max'))?(!t.n||!!t.houseRemoved):(naSala&&(roomActive==='Todos'?false:roomActive==='Favoritos'?!t.fav:room!==roomActive))||(naSala&&pavAtivo&&!salaNoPav(room))||(!editMode&&!t.n);const aparelho = cena ? '' : window.Leda52Controles.tipo(t, tipoControle(t));
-    const local = !naSala && !soCenas && !cena && room && room!=='Favoritos' ? '<small class="leda53-room">'+esc(room)+'</small>' : '';
     const tv = aparelho === 'tv';
     const diretas=tv?'':controlesNoCard55(aparelho,t);
     const grupo=tv||Boolean(diretas);
@@ -1602,7 +1601,7 @@ function renderMatrix(){
     const tvActions = tv ? '<div class="leda52-tv">' + window.Leda52Controles.botoesTV.map(action =>
       '<button type="button" data-leda52-tv="' + action.id + '" aria-label="' + action.label + '">' + action.texto + '</button>'
     ).join('') + '</div>' : '';
-    return `<${tag} class="tile${cena ? ' scene-command' : ''}${t.fav?' fav':''}${t.ctl?' ctl':''}" ${grupo?'role="group"':'type="button"'} data-leda52-kind="${aparelho}" data-i="${i}" data-room="${esc(room)}" ${fora?'hidden':''} ${t.n ? '' : 'data-empty="1"'} ${cena&&t.googleExecutable===false?'data-indisp="1" ':''}${cena ? 'data-scene="1"' : (t.f2 ? 'data-toggle="1" data-on="'+(tileOn[i]?'1':'0')+'"' : '')} title="${esc(!cena && t.f2 ? (tileOn[i] ? t.f2 : t.f) : (t.f||'vazio'))}">${t.ctl?'<span class="ctlTag">controle</span>':''}${tipoControle(t)||t.ctl?RC_ICO:''}<span>${t.n ? esc(cena ? window.Leda52Controles.nomeCena(t.n) : t.n) : '+'}</span>${cena?'<span class="scene-result" aria-live="polite"></span>':''}${local}${tvActions}${diretas}${diretas&&aparelho==='ar'?'':leituraCartaoLeda53(aparelho,t)}<span class="leda53-result" aria-live="polite"></span></${tag}>`}).join('') + (editMode ? '<button class="tile addTile" type="button" data-add="1" aria-label="Adicionar">+</button>' : '');
+    return `<${tag} class="tile${cena ? ' scene-command' : ''}${t.fav?' fav':''}${t.ctl?' ctl':''}" ${grupo?'role="group"':'type="button"'} data-leda52-kind="${aparelho}" data-i="${i}" data-room="${esc(room)}" ${fora?'hidden':''} ${t.n ? '' : 'data-empty="1"'} ${cena&&t.googleExecutable===false?'data-indisp="1" ':''}${cena ? 'data-scene="1"' : (t.f2 ? 'data-toggle="1" data-on="'+(tileOn[i]?'1':'0')+'"' : '')} title="${esc(!cena && t.f2 ? (tileOn[i] ? t.f2 : t.f) : (t.f||'vazio'))}">${t.ctl?'<span class="ctlTag">controle</span>':''}${tipoControle(t)||t.ctl?RC_ICO:''}<span>${t.n ? esc(cena ? window.Leda52Controles.nomeCena(t.n) : t.n) : '+'}</span>${cena?'<span class="scene-result" aria-live="polite"></span>':''}${tvActions}${diretas}${diretas&&aparelho==='ar'?'':leituraCartaoLeda53(aparelho,t)}<span class="leda53-result" aria-live="polite"></span></${tag}>`}).join('') + (editMode ? '<button class="tile addTile" type="button" data-add="1" aria-label="Adicionar">+</button>' : '');
   renderRoomTabs(); renderPavimentos();
   queueMicrotask(atualizarTV52);
   window.LedaHoje55?.montar();
