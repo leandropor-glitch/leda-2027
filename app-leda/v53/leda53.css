@@ -1,0 +1,233 @@
+/* Layout versionado da Leda. Os controles mantêm os contratos de automação. */
+html { --leda53-nav: calc(66px + env(safe-area-inset-bottom, 0px)); }
+html body #hud#hud#hud#hud#hud#hud#hud#hud#hud#hud .appTabs {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+  inset-inline: max(8px, env(safe-area-inset-left, 0px)) max(8px, env(safe-area-inset-right, 0px));
+  bottom: env(safe-area-inset-bottom, 0px);
+}
+#hud:is([data-tab="dashboard"], [data-tab="rooms"]) .stage {
+  padding-block-end: var(--leda53-nav) !important;
+  scroll-padding-block-end: var(--leda53-nav);
+}
+#hud:is([data-tab="dashboard"], [data-tab="rooms"]) #matrix {
+  padding-block-end: var(--leda53-nav) !important;
+}
+#hud[data-tab="hoje"] .stage {
+  display: grid !important;
+  width: min(100%, 1200px);
+  margin-inline: auto;
+  grid-template-columns: minmax(0, 1fr) !important;
+  padding: 12px 16px var(--leda53-nav) !important;
+}
+#hud[data-tab="hoje"] .stage > :is(.center,.right),
+#hud[data-tab="hoje"] :is(#talk,#receitas,#casa4dP) { display: none !important; }
+#hud[data-tab="hoje"] .stage > .left {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  align-items: start;
+  gap: 12px;
+}
+#hud[data-tab="hoje"] .left > .panel {
+  display: block !important;
+  margin: 0;
+  border: 1px solid var(--leda51-line);
+  border-radius: 15px;
+  background: var(--leda51-panel);
+  box-shadow: none;
+}
+html[data-produto2027="leda"] body #hud#hud#hud#hud#hud#hud#hud#hud#hud#hud #grid > .tile:is([data-leda52-kind="tv"],[data-leda52-kind="dimmer"],[data-leda52-kind="ar"]) {
+  grid-column: span 2 !important;
+  aspect-ratio: auto !important;
+  min-height: 92px !important;
+}
+html[data-produto2027="leda"] body #hud#hud#hud#hud#hud#hud#hud#hud#hud#hud #grid > .tile[data-leda52-kind="tv"] {
+  min-height: 120px !important;
+}
+#hud #grid > .tile > :is(.cd-star,.cd-mais) {
+  width: 28px !important;
+  height: 28px !important;
+}
+#hud #grid > .tile > :is(.cd-star,.cd-mais) svg {
+  width: 15px !important;
+  height: 15px !important;
+}
+#hud #grid > .tile[data-leda52-kind="tv"] > :is(.rcIco,.rc-icon,.ctlTag) { display: none !important; }
+.leda52-tv button { font-size: 13px !important; text-overflow: clip; }
+.leda53-room {
+  position: absolute;
+  inset: 10px 66px auto 42px;
+  color: var(--leda51-muted);
+  font-size: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+}
+.leda53-result:not(:empty) {
+  position: absolute;
+  inset: auto 5px 5px;
+  z-index: 2;
+  padding: 3px 5px;
+  border: 1px solid var(--leda51-line);
+  border-radius: 6px;
+  background: var(--leda51-bg);
+  color: var(--leda51-ink);
+  font-size: 10px;
+  line-height: 1.2;
+  pointer-events: none;
+}
+#hud [data-leda52-kind="tv"] .leda53-result:not(:empty) { inset-block-end: 42px; }
+html body :is(#vonb input,#vonb select,#vonb textarea) { font-size: 16px; }
+html body #hud#hud#hud#hud#hud#hud#hud#hud#hud#hud #grid>.tile>:is(.cd-star,.cd-mais) {
+  width: 28px !important;
+  height: 28px !important;
+}
+html body #hud#hud#hud#hud#hud#hud#hud#hud#hud#hud #grid>.tile>.cd-star svg { width: 15px !important; height: 15px !important; }
+html body #hud#hud#hud#hud#hud#hud#hud#hud#hud#hud #grid>.tile>.cd-mais svg { width: 15px !important; height: 5px !important; }
+#hud#hud#hud#hud#hud#hud#hud#hud#hud#hud#hud[data-tab="rooms"]:not([data-leda51-view="cenas"]):not([data-leda53-comodo]) #grid { display: none !important; }
+#hud#hud#hud#hud#hud#hud#hud#hud#hud#hud#hud[data-tab="rooms"]:not([data-leda51-view="cenas"]):not([data-leda53-comodo]) #roomBar {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 8px !important;
+}
+#hud#hud#hud#hud#hud#hud#hud#hud#hud#hud#hud[data-tab="rooms"]:not([data-leda51-view="cenas"]):not([data-leda53-comodo]) #roomBar > button {
+  min-height: 44px;
+  padding: 10px 14px;
+  text-align: left;
+  background: var(--leda51-panel);
+  border: 1px solid var(--leda51-line);
+  border-radius: 14px;
+}
+#hud[data-tab="rooms"][data-leda53-comodo]:not([data-leda51-view="cenas"]) #roomBar:not(:focus-within) { display: none !important; }
+#hud:not([data-tab="rooms"]) #leda53-voltar-comodos,
+#hud[data-leda51-view="cenas"] #leda53-voltar-comodos,
+#leda53-voltar-comodos[hidden] { display: none !important; }
+#leda53-voltar-comodos {
+  margin: 6px 0;
+  min-height: 36px;
+  padding-inline: 12px;
+  border: 1px solid var(--leda51-line);
+  border-radius: 9px;
+  background: var(--leda51-panel);
+  color: var(--leda51-ink);
+}
+html body #vonb {
+  --bg: var(--leda51-bg);
+  --ink: var(--leda51-ink);
+  --muted: var(--leda51-muted);
+  --accent: var(--leda51-accent);
+  padding: max(18px, env(safe-area-inset-top, 0px)) 20px max(18px, env(safe-area-inset-bottom, 0px));
+}
+html body #vonb::before { display: none; }
+html body #vonb h2 { text-align: left; font-weight: 400; font-size: clamp(23px, 5vw, 30px); }
+html body #vonb p { text-align: left; }
+html body #vonb .pt { justify-content: stretch; }
+html body #vonb .pt i { flex: 1; height: 2px; }
+html body #vonb :is(.op,input[type="email"],input[type="text"]) {
+  border: 0;
+  border-bottom: 1px solid var(--leda51-line);
+  border-radius: 0;
+  padding-inline: 0;
+  background: transparent;
+}
+
+@layer leda53Controle {
+  #hud #grid > .tile > :is(.cd-star,.cd-mais) {
+    inline-size: 28px !important;
+    block-size: 28px !important;
+    inset-inline-end: 4px !important;
+    inset-block-start: 2px !important;
+    inset-block-end: auto !important;
+  }
+  #hud #grid > .tile > .cd-mais { inset-inline-end: 34px !important; }
+  #hud #grid > .tile > .cd-star svg { inline-size: 15px !important; block-size: 15px !important; }
+  #hud #grid > .tile > .cd-mais svg { inline-size: 15px !important; block-size: 5px !important; }
+  #hud #grid > .tile[data-leda52-kind="tv"] > svg.rcIco { display: none !important; }
+}
+
+html[data-produto2027="leda"] body #hud#hud#hud#hud#hud#hud#hud#hud#hud#hud #grid > .tile:is([data-leda52-kind="ar"],[data-leda52-kind="dimmer"]) {
+  grid-column: 1 / -1 !important;
+}
+.leda53-leitura {
+  position: absolute;
+  inset: auto 16px 13px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  color: var(--leda51-muted);
+  font-size: 12px;
+}
+.leda53-leitura strong { color: var(--leda51-ink); font-variant-numeric: tabular-nums; }
+.leda53-leitura meter { width: min(44%,270px); accent-color: var(--leda51-accent); }
+.leda53-leitura meter::-webkit-meter-optimum-value { background: var(--leda51-accent); }
+.leda53-leitura meter::-webkit-meter-bar { background: var(--leda51-line); border: 0; }
+@layer leda53Controle {
+  #hud #grid > .tile:is([data-leda52-kind="ar"],[data-leda52-kind="dimmer"]) > .cd-estado {
+    inset-block-start: 43px !important;
+    inset-block-end: auto !important;
+  }
+}
+
+.leda52-tv button[data-leda52-tv="remote"] { display: grid; place-items: center; }
+
+@layer leda53Controle {
+  #hud #grid > .tile[data-scene="1"]:not(.cd-pulso):not(.scene-pulse):not(:active) {
+    background: linear-gradient(160deg, #3a2616, #e8c9a0) !important;
+    box-shadow: none !important;
+  }
+  #hud #grid > .tile[data-energia="incerto"] > .cd-estado {
+    font-size: 10px !important;
+    transform: none !important;
+    max-width: calc(100% - 12px) !important;
+  }
+}
+
+.leda53-hoje-favoritos { display: none !important; }
+#hud[data-tab="hoje"] .left > .leda53-hoje-favoritos {
+  display: grid !important;
+  align-content: start;
+  gap: 10px;
+  padding: 15px;
+}
+.leda53-hoje-favoritos h2 { margin: 0; font-size: 1rem; }
+.leda53-hoje-favoritos :is(p,ul) { margin: 0; color: var(--leda51-muted); }
+.leda53-hoje-favoritos ul { display: grid; gap: 6px; padding-inline-start: 19px; }
+.leda53-hoje-favoritos button { justify-self: start; min-height: 36px; }
+#hud#hud#hud#hud#hud#hud#hud#hud#hud#hud[data-tab="rooms"]:not([data-leda51-view="cenas"]):not([data-leda53-comodo]) #roomBar > button {
+  min-height: 64px;
+  background: var(--leda51-panel) !important;
+  border: 1px solid var(--leda51-line) !important;
+}
+
+#leda53-comodos { display: none; }
+#hud[data-tab="rooms"]:not([data-leda53-comodo]):not([data-leda51-view="cenas"]) #leda53-comodos:not(:empty) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+  gap: 10px;
+  padding: 10px;
+}
+#leda53-comodos button {
+  display: grid;
+  gap: 4px;
+  min-height: 72px;
+  padding: 12px;
+  text-align: left;
+  color: inherit;
+  background: var(--leda51-panel);
+  border: 1px solid var(--leda51-line);
+  border-radius: 14px;
+  font: inherit;
+}
+#leda53-comodos small { color: var(--leda51-muted); }
+
+html body #hud#hud#hud#hud[data-tab="hoje"] > .stage {
+  align-content: start !important;
+}
+html body #hud#hud#hud#hud[data-tab="hoje"] > .stage > .left {
+  align-self: start !important;
+}
+#hud#hud#hud#hud#hud#hud#hud#hud#hud#hud[data-tab="rooms"]:not([data-leda51-view="cenas"]):not([data-leda53-comodo]) #leda53-comodos:not(:empty) ~ #roomBar {
+  display: none !important;
+}

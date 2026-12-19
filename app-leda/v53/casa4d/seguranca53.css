@@ -1,0 +1,11 @@
+#app .topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: max(8px, env(safe-area-inset-top, 0px)) max(10px, env(safe-area-inset-right, 0px)) 8px max(10px, env(safe-area-inset-left, 0px));
+}
+#app .topo #editarPlanta { position: static; flex: none; min-height: 36px; }
+#app #palco #editarPlanta { top: max(8px, env(safe-area-inset-top, 0px)); }
+#app #ficha :is(h1,h2,b,small) { overflow-wrap: anywhere; white-space: normal; }
+#app #cenas[hidden] { display: none !important; }
